@@ -122,7 +122,7 @@ main {
 
 .hero__bag-side {
   position: absolute;
-  left: 509px;
+  left: 730px;
   top: 237px;
   height: 64%;
   width: auto;
@@ -135,7 +135,7 @@ main {
   z-index: 3;
   top: 104px;
   left: clamp(12px, 2vw, 32px);
-  width: min(40vw, 560px);
+  width: min(50vw, 660px);
 }
 
 .hero__wordmark {
