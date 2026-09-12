@@ -86,16 +86,6 @@
   box-shadow: var(--shadow-whatsapp);
 }
 
-.btn--quiet {
-  color: var(--brand-deep);
-  border-color: var(--border-strong);
-  background: var(--surface-raised);
-}
-
-.btn--quiet:hover {
-  box-shadow: var(--shadow-soft);
-}
-
 /* Variante especial usada por el CTA principal de WhatsApp de la calculadora
    (waButtonProps en el original): mismo verde, pero con borde de marca. */
 .btn--whatsapp-outline {
@@ -619,6 +609,14 @@
   line-height: 1.5;
 }
 
+/* Estado inicial, mientras la calculadora está en cero */
+.package-card__empty {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
 .package-card__total {
   margin: 18px 0 0;
   color: var(--brand-primary);
@@ -641,10 +639,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   line-height: 1.5;
-}
-
-.package-card__cart {
-  margin-top: 10px;
 }
 
 .package-card__copy-link {

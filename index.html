@@ -225,9 +225,9 @@
           <div class="field-row">
             <div class="field-row__header">
               <label for="cal-personas">¿Cuántas personas?</label>
-              <span class="field-row__value" id="people-label">50 pers.</span>
+              <span class="field-row__value" id="people-label">0 pers.</span>
             </div>
-            <input type="range" id="cal-personas" class="range-field" min="1" max="500" value="50" aria-label="Cantidad de personas">
+            <input type="range" id="cal-personas" class="range-field" min="0" max="500" value="0" aria-label="Cantidad de personas">
           </div>
 
           <div class="field-row field-row--tight">
@@ -286,7 +286,7 @@
                 <span class="estimate-card__mark">HIELO</span>
               </div>
               <div class="estimate-card__figure">
-                <span class="estimate-card__kg" id="estimate-kg">80</span>
+                <span class="estimate-card__kg" id="estimate-kg">0</span>
                 <small class="estimate-card__unit">kg aprox.</small>
               </div>
               <p class="estimate-card__summary">Una referencia inicial para organizar tu pedido.</p>
@@ -311,16 +311,13 @@
 
               <div class="package-card__lines" id="package-lines"></div>
 
-              <p class="package-card__coverage" id="package-coverage"></p>
-              <p class="package-card__total" id="package-total"></p>
+              <p class="package-card__empty" id="package-empty">Indica cuántas personas para ver el paquete sugerido.</p>
+              <p class="package-card__coverage" id="package-coverage" hidden></p>
+              <p class="package-card__total" id="package-total" hidden></p>
               <p class="package-card__savings" id="package-savings" hidden></p>
               <p class="package-card__delivery-note">Entrega &lt; 24 h · el envío se coordina por WhatsApp según tu zona</p>
 
               <a class="btn btn--whatsapp-outline btn--wide" id="whatsapp-quote-btn" target="_blank" rel="noopener" href="https://wa.me/573102682677">Solicitar cotización por WhatsApp</a>
-
-              <div class="package-card__cart">
-                <button type="button" class="btn btn--quiet btn--wide" id="add-to-cart-btn">Agregar al carrito</button>
-              </div>
 
               <button type="button" class="package-card__copy-link" id="copy-link-btn">Copiar enlace de esta configuración</button>
             </div>

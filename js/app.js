@@ -68,7 +68,9 @@
    * Estado
    * ------------------------------------------------------------------- */
   const state = {
-    people: 50,
+    /* La calculadora arranca en cero: la estimación solo aparece cuando
+       el cliente indica cuántas personas son. */
+    people: 0,
     hours: 5,
     setting: 'event',
     beverages: 'mixed',
@@ -96,11 +98,11 @@
   const bdSafety = document.getElementById('bd-safety');
 
   const packageLinesEl = document.getElementById('package-lines');
+  const packageEmptyEl = document.getElementById('package-empty');
   const packageCoverageEl = document.getElementById('package-coverage');
   const packageTotalEl = document.getElementById('package-total');
   const packageSavingsEl = document.getElementById('package-savings');
   const whatsappQuoteBtn = document.getElementById('whatsapp-quote-btn');
-  const addToCartBtn = document.getElementById('add-to-cart-btn');
   const copyLinkBtn = document.getElementById('copy-link-btn');
 
   /* ---------------------------------------------------------------------
@@ -120,7 +122,10 @@
     const base = service + bottlesKg + glassesKg;
     const climate = base * climateRate;
     const safety = (base + climate) * 0.15;
-    const totalKg = Math.max(1, Math.ceil((base + climate + safety) / 2.5) * 2.5);
+    const raw = base + climate + safety;
+    /* Sin personas no hay estimación: el contador se queda en 0 en vez de
+       mostrar una cantidad mínima que el cliente no pidió. */
+    const totalKg = raw > 0 ? Math.max(1, Math.ceil(raw / 2.5) * 2.5) : 0;
 
     const pkgLines = packGreedy(totalKg, CATEGORIES[pkgCategory], pkgOverrides);
     const coveredKg = pkgLines.reduce((sum, l) => sum + l.qty * l.w, 0);
@@ -158,10 +163,17 @@
       packageLinesEl.appendChild(row);
     });
 
-    packageCoverageEl.textContent =
-      kg(coveredKg) + ' cubiertos de ' + kg(totalKg) + ' recomendados' +
-      (coveredKg > totalKg + 0.01 ? ' · el excedente da margen extra' : '');
-    packageTotalEl.textContent = cop.format(totalPrice);
+    /* Con el paquete vacío se muestra la invitación a completar el formulario
+       en lugar de una cobertura de "0 kg de 0 kg". */
+    const hasPackage = pkgLines.length > 0;
+    packageEmptyEl.hidden = hasPackage;
+    packageCoverageEl.hidden = !hasPackage;
+    packageTotalEl.hidden = !hasPackage;
+    packageCoverageEl.textContent = hasPackage
+      ? kg(coveredKg) + ' cubiertos de ' + kg(totalKg) + ' recomendados' +
+        (coveredKg > totalKg + 0.01 ? ' · el excedente da margen extra' : '')
+      : '';
+    packageTotalEl.textContent = hasPackage ? cop.format(totalPrice) : '';
 
     if (savings > 0) {
       packageSavingsEl.textContent = 'Ahorras ' + cop.format(savings) + ' vs. la opción más cara';
@@ -171,18 +183,20 @@
     }
 
     /* — Mensaje y enlace de WhatsApp — */
-    const waMessage = [
-      'Hola Monacua Ice 👋 Quiero pedir hielo:',
-      '',
-      '*Para:* ' + settingLabel,
-      '*Cantidad recomendada:* ' + kg(totalKg),
-      '',
-      '*Paquete:*',
-      pkgLines.map((l) => '• ' + l.qty + ' × ' + l.label + ' — ' + cop.format(l.qty * l.price)).join('\n'),
-      '',
-      '*Total productos:* ' + cop.format(totalPrice),
-      '¿Me confirman envío y disponibilidad?',
-    ].join('\n');
+    const waMessage = hasPackage
+      ? [
+          'Hola Monacua Ice 👋 Quiero pedir hielo:',
+          '',
+          '*Para:* ' + settingLabel,
+          '*Cantidad recomendada:* ' + kg(totalKg),
+          '',
+          '*Paquete:*',
+          pkgLines.map((l) => '• ' + l.qty + ' × ' + l.label + ' — ' + cop.format(l.qty * l.price)).join('\n'),
+          '',
+          '*Total productos:* ' + cop.format(totalPrice),
+          '¿Me confirman envío y disponibilidad?',
+        ].join('\n')
+      : 'Hola Monacua Ice 👋 Quiero pedir hielo. ¿Me ayudan a definir la cantidad y la presentación?';
     whatsappQuoteBtn.href = 'https://wa.me/573102682677?text=' + encodeURIComponent(waMessage);
   }
 
@@ -231,13 +245,6 @@
     hoursLabel.textContent = state.hours + ' h';
     updateRangeFill(hoursInput);
     render();
-  });
-
-  let cartTimeout;
-  addToCartBtn.addEventListener('click', () => {
-    addToCartBtn.textContent = 'Agregado ✓';
-    clearTimeout(cartTimeout);
-    cartTimeout = setTimeout(() => { addToCartBtn.textContent = 'Agregar al carrito'; }, 1800);
   });
 
   let linkTimeout;
