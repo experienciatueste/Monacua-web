@@ -44,24 +44,60 @@
   const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
   const kg = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',') + ' kg';
 
-  /** Reparte totalKg entre los formatos de una categoría, de mayor a menor,
-   *  respetando cualquier cantidad que el usuario haya fijado manualmente. */
-  function packGreedy(totalKg, keys, overrides) {
-    let remaining = totalKg;
-    const lines = keys.map((key, i) => {
-      const f = FORMATS[key];
-      let qty;
-      if (overrides && key in overrides) {
-        qty = overrides[key];
-      } else if (i === keys.length - 1) {
-        qty = remaining > 0 ? Math.ceil(remaining / f.w) : 0;
-      } else {
-        qty = Math.floor(remaining / f.w);
+  /** Combinación más barata de presentaciones que cubre al menos totalKg.
+   *
+   *  No se puede repartir "de mayor a menor tamaño": en el catálogo el precio
+   *  por kilo no crece con el tamaño (el bulto de 30 kg sale a $1.500/kg y el
+   *  bloque medio de 30 kg a $933/kg), así que ir por el empaque más grande
+   *  primero elige el más caro. Esto resuelve el mínimo real con programación
+   *  dinámica sobre medios kilos —todos los pesos del catálogo son múltiplos
+   *  de 0,5 kg— permitiendo que la última presentación se pase de la cantidad
+   *  recomendada cuando eso sale más barato que completar con formatos chicos.
+   *
+   *  Devuelve un objeto { claveDeFormato: cantidad }.
+   */
+  function cheapestPack(totalKg, keys) {
+    if (!(totalKg > 0) || !keys.length) return {};
+
+    const STEP = 2; // unidades de medio kilo
+    const target = Math.round(totalKg * STEP);
+    const cost = new Array(target + 1).fill(Infinity);
+    const chosen = new Array(target + 1).fill(null);
+    cost[0] = 0;
+
+    for (let i = 1; i <= target; i++) {
+      for (const key of keys) {
+        const units = Math.round(FORMATS[key].w * STEP);
+        const candidate = cost[Math.max(0, i - units)] + FORMATS[key].p;
+        if (candidate < cost[i]) {
+          cost[i] = candidate;
+          chosen[i] = key;
+        }
       }
-      remaining -= qty * f.w;
-      return { key, label: f.label, price: f.p, w: f.w, qty };
-    });
-    return lines.filter((l) => l.qty > 0 || (overrides && l.key in overrides));
+    }
+
+    const pack = {};
+    let i = target;
+    while (i > 0 && chosen[i]) {
+      const key = chosen[i];
+      pack[key] = (pack[key] || 0) + 1;
+      i = Math.max(0, i - Math.round(FORMATS[key].w * STEP));
+    }
+    return pack;
+  }
+
+  /** Convierte { clave: cantidad } en líneas ordenadas de mayor a menor peso. */
+  function packToLines(pack, keepZeros) {
+    return Object.keys(pack)
+      .filter((key) => pack[key] > 0 || keepZeros)
+      .map((key) => ({
+        key,
+        label: FORMATS[key].label,
+        price: FORMATS[key].p,
+        w: FORMATS[key].w,
+        qty: pack[key],
+      }))
+      .sort((a, b) => b.w - a.w);
   }
 
   /* ---------------------------------------------------------------------
@@ -78,7 +114,13 @@
     bottles: 'yes',
     glasses: 'yes',
     pkgCategory: 'auto',
-    pkgOverrides: {},
+
+    /* El paquete es explícito: { clave: cantidad }. Se regenera cuando cambia
+       la cantidad recomendada o la presentación, y a partir de ahí manda el
+       cliente: el +/- toca solo esa línea y nunca reacomoda las demás. */
+    pkg: {},
+    pkgFor: { totalKg: null, category: null },
+    pkgEdited: false,
   };
 
   /* ---------------------------------------------------------------------
@@ -101,7 +143,10 @@
   const packageEmptyEl = document.getElementById('package-empty');
   const packageCoverageEl = document.getElementById('package-coverage');
   const packageTotalEl = document.getElementById('package-total');
+  const packageUnitEl = document.getElementById('package-unit');
   const packageSavingsEl = document.getElementById('package-savings');
+  const packageNoticeEl = document.getElementById('package-notice');
+  const packageResetEl = document.getElementById('package-reset');
   const whatsappQuoteBtn = document.getElementById('whatsapp-quote-btn');
   const copyLinkBtn = document.getElementById('copy-link-btn');
 
@@ -109,7 +154,7 @@
    * Render
    * ------------------------------------------------------------------- */
   function render() {
-    const { people, hours, setting, beverages, location, bottles, glasses, pkgCategory, pkgOverrides } = state;
+    const { people, hours, setting, beverages, location, bottles, glasses, pkgCategory } = state;
 
     const rate = SETTING_RATE[setting];
     const bev = BEVERAGE_RATE[beverages];
@@ -127,11 +172,23 @@
        mostrar una cantidad mínima que el cliente no pidió. */
     const totalKg = raw > 0 ? Math.max(1, Math.ceil(raw / 2.5) * 2.5) : 0;
 
-    const pkgLines = packGreedy(totalKg, CATEGORIES[pkgCategory], pkgOverrides);
+    /* El paquete se rehace solo cuando cambia la recomendación o la
+       presentación. Si el cliente lo había editado, se le avisa. */
+    const kgChanged = state.pkgFor.totalKg !== totalKg;
+    const categoryChanged = state.pkgFor.category !== pkgCategory;
+    let rebuilt = false;
+    if (kgChanged || categoryChanged) {
+      /* Solo se avisa cuando la recomendación cambió por debajo: si el cliente
+         hizo clic en otra presentación, ya sabe por qué se rehizo el paquete. */
+      rebuilt = state.pkgEdited && kgChanged;
+      state.pkg = cheapestPack(totalKg, CATEGORIES[pkgCategory]);
+      state.pkgFor = { totalKg: totalKg, category: pkgCategory };
+      state.pkgEdited = false;
+    }
+
+    const pkgLines = packToLines(state.pkg, state.pkgEdited);
     const coveredKg = pkgLines.reduce((sum, l) => sum + l.qty * l.w, 0);
     const totalPrice = pkgLines.reduce((sum, l) => sum + l.qty * l.price, 0);
-    const mostExpensive = Math.ceil(totalKg / FORMATS.bag1.w) * FORMATS.bag1.p;
-    const savings = mostExpensive - totalPrice;
     const settingLabel = form.querySelector('[data-chip-group="setting"] [aria-pressed="true"]').textContent.trim().replace(/^\S+\s/, '');
 
     /* — Estimado — */
@@ -142,23 +199,28 @@
     bdClimate.textContent = kg(climate);
     bdSafety.textContent = kg(safety);
 
-    /* — Líneas del paquete (con +/- editables) — */
+    /* — Líneas del paquete: etiqueta, precio unitario, +/- y subtotal — */
     packageLinesEl.innerHTML = '';
     pkgLines.forEach((line) => {
       const row = document.createElement('div');
-      row.className = 'package-card__line';
+      row.className = 'package-card__line' + (line.qty === 0 ? ' package-card__line--empty' : '');
       row.innerHTML =
         '<strong class="package-card__line-label"></strong>' +
         '<div class="package-card__line-controls">' +
-          '<span class="package-card__line-price"></span>' +
           '<button type="button" class="stepper-btn" data-action="dec" aria-label="Quitar uno">−</button>' +
           '<span class="package-card__line-qty"></span>' +
           '<button type="button" class="stepper-btn" data-action="inc" aria-label="Agregar uno">+</button>' +
-        '</div>';
+        '</div>' +
+        '<span class="package-card__line-unit"></span>' +
+        '<output class="package-card__line-subtotal"></output>';
       row.querySelector('.package-card__line-label').textContent = line.label;
-      row.querySelector('.package-card__line-price').textContent = cop.format(line.price);
+      row.querySelector('.package-card__line-unit').textContent = cop.format(line.price) + ' c/u';
       row.querySelector('.package-card__line-qty').textContent = line.qty;
-      row.querySelector('[data-action="dec"]').addEventListener('click', () => setLineQty(line.key, line.qty - 1));
+      row.querySelector('.package-card__line-subtotal').textContent = cop.format(line.qty * line.price);
+
+      const dec = row.querySelector('[data-action="dec"]');
+      dec.disabled = line.qty === 0;
+      dec.addEventListener('click', () => setLineQty(line.key, line.qty - 1));
       row.querySelector('[data-action="inc"]').addEventListener('click', () => setLineQty(line.key, line.qty + 1));
       packageLinesEl.appendChild(row);
     });
@@ -169,18 +231,47 @@
     packageEmptyEl.hidden = hasPackage;
     packageCoverageEl.hidden = !hasPackage;
     packageTotalEl.hidden = !hasPackage;
-    packageCoverageEl.textContent = hasPackage
-      ? kg(coveredKg) + ' cubiertos de ' + kg(totalKg) + ' recomendados' +
-        (coveredKg > totalKg + 0.01 ? ' · el excedente da margen extra' : '')
-      : '';
     packageTotalEl.textContent = hasPackage ? cop.format(totalPrice) : '';
 
-    if (savings > 0) {
-      packageSavingsEl.textContent = 'Ahorras ' + cop.format(savings) + ' vs. la opción más cara';
-      packageSavingsEl.hidden = false;
+    /* Cobertura: se dice siempre cuánto falta o cuánto sobra frente a la
+       cantidad recomendada, para que editar el paquete no deje dudas. */
+    const diff = Math.round((coveredKg - totalKg) * 10) / 10;
+    packageCoverageEl.classList.toggle('package-card__coverage--warn', diff < 0);
+    if (hasPackage) {
+      if (diff < 0) {
+        packageCoverageEl.textContent = 'Te faltan ' + kg(-diff) + ' para los ' + kg(totalKg) + ' recomendados';
+      } else if (diff > totalKg * 0.2) {
+        /* Un excedente grande no es "margen": se dice que sobra. */
+        packageCoverageEl.textContent = 'Te sobran ' + kg(diff) + ' sobre los ' + kg(totalKg) + ' recomendados';
+      } else if (diff > 0) {
+        packageCoverageEl.textContent = 'Cubre los ' + kg(totalKg) + ' recomendados · ' + kg(diff) + ' de margen extra';
+      } else {
+        packageCoverageEl.textContent = 'Cubre exactamente los ' + kg(totalKg) + ' recomendados';
+      }
     } else {
-      packageSavingsEl.hidden = true;
+      packageCoverageEl.textContent = '';
     }
+
+    /* Precio por kilo: es el dato que explica por qué una presentación cuesta
+       más que otra, en vez del "ahorro" contra una referencia inventada. */
+    packageUnitEl.hidden = !(hasPackage && coveredKg > 0);
+    if (hasPackage && coveredKg > 0) {
+      packageUnitEl.textContent = cop.format(Math.round(totalPrice / coveredKg)) + ' por kilo · ' + kg(coveredKg) + ' en total';
+    }
+
+    /* Comparación honesta y verificable: la misma cantidad, comprada en la
+       presentación más pequeña del catálogo. */
+    const inSmallBags = Math.ceil(coveredKg / FORMATS.bag1.w) * FORMATS.bag1.p;
+    const savings = inSmallBags - totalPrice;
+    packageSavingsEl.hidden = !(hasPackage && savings > 0);
+    if (hasPackage && savings > 0) {
+      packageSavingsEl.textContent =
+        'Ahorras ' + cop.format(savings) + ' frente a comprar la misma cantidad en bolsas de 1 kg';
+    }
+
+    /* Avisos de edición */
+    packageResetEl.hidden = !(hasPackage && state.pkgEdited);
+    if (rebuilt) showNotice();
 
     /* — Mensaje y enlace de WhatsApp — */
     const waMessage = hasPackage
@@ -190,8 +281,11 @@
           '*Para:* ' + settingLabel,
           '*Cantidad recomendada:* ' + kg(totalKg),
           '',
-          '*Paquete:*',
-          pkgLines.map((l) => '• ' + l.qty + ' × ' + l.label + ' — ' + cop.format(l.qty * l.price)).join('\n'),
+          '*Paquete (' + kg(coveredKg) + '):*',
+          pkgLines
+            .filter((l) => l.qty > 0)
+            .map((l) => '• ' + l.qty + ' × ' + l.label + ' — ' + cop.format(l.qty * l.price))
+            .join('\n'),
           '',
           '*Total productos:* ' + cop.format(totalPrice),
           '¿Me confirman envío y disponibilidad?',
@@ -200,9 +294,26 @@
     whatsappQuoteBtn.href = 'https://wa.me/573102682677?text=' + encodeURIComponent(waMessage);
   }
 
+  /* El +/- cambia únicamente esa línea. El resto del paquete se queda como
+     está: es el cliente quien manda, y la cobertura le avisa si se pasó o
+     se quedó corto. */
   function setLineQty(key, qty) {
-    state.pkgOverrides = Object.assign({}, state.pkgOverrides, { [key]: Math.max(0, qty) });
+    state.pkg = Object.assign({}, state.pkg, { [key]: Math.max(0, qty) });
+    state.pkgEdited = true;
     render();
+  }
+
+  function resetPackage() {
+    state.pkg = cheapestPack(state.pkgFor.totalKg, CATEGORIES[state.pkgCategory]);
+    state.pkgEdited = false;
+    render();
+  }
+
+  let noticeTimeout;
+  function showNotice() {
+    packageNoticeEl.hidden = false;
+    clearTimeout(noticeTimeout);
+    noticeTimeout = setTimeout(() => { packageNoticeEl.hidden = true; }, 5000);
   }
 
   /* ---------------------------------------------------------------------
@@ -217,13 +328,9 @@
       if (!btn || !group.contains(btn)) return;
       group.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
 
-      const key = group.dataset.chipGroup;
-      if (key === 'pkgCategory') {
-        state.pkgCategory = btn.dataset.value;
-        state.pkgOverrides = {};
-      } else {
-        state[key] = btn.dataset.value;
-      }
+      /* Cambiar de presentación vuelve a armar el paquete; de eso se encarga
+         render() al detectar que la categoría cambió. */
+      state[group.dataset.chipGroup] = btn.dataset.value;
       render();
     });
   });
@@ -246,6 +353,8 @@
     updateRangeFill(hoursInput);
     render();
   });
+
+  packageResetEl.addEventListener('click', resetPackage);
 
   let linkTimeout;
   copyLinkBtn.addEventListener('click', () => {

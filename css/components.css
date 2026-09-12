@@ -545,31 +545,52 @@
   gap: 2px;
 }
 
+/* Cada línea muestra el precio unitario y su subtotal, para que las cuentas
+   de la tarjeta se puedan seguir a simple vista. */
 .package-card__line {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label    controls"
+    "unit     subtotal";
+  gap: 4px var(--space-3);
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--brand-soft);
 }
 
+.package-card__line--empty {
+  opacity: 0.5;
+}
+
 .package-card__line-label {
+  grid-area: label;
   color: var(--brand-deep);
   font-size: var(--text-body);
   font-weight: var(--weight-bold);
 }
 
 .package-card__line-controls {
+  grid-area: controls;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.package-card__line-price {
-  color: #9496a8;
-  font-size: var(--text-small);
-  text-decoration: line-through;
+.package-card__line-unit {
+  grid-area: unit;
+  color: var(--muted-soft);
+  font-size: var(--text-caption);
+}
+
+.package-card__line-subtotal {
+  grid-area: subtotal;
+  color: var(--brand-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .package-card__line-qty {
@@ -596,14 +617,56 @@
   transition: var(--transition-control);
 }
 
-.stepper-btn:hover {
+.stepper-btn:hover:not(:disabled) {
   border-color: var(--brand-primary);
   transform: var(--lift-hover-sm);
+}
+
+.stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .package-card__coverage {
   margin: 14px 0 0;
   color: #9496a8;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+}
+
+/* Cuando el paquete editado no alcanza la cantidad recomendada */
+.package-card__coverage--warn {
+  color: var(--error);
+  font-weight: var(--weight-medium);
+}
+
+.package-card__notice {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--control-radius);
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+}
+
+.package-card__reset {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.package-card__unit {
+  margin: 6px 0 0;
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   line-height: 1.5;
@@ -757,20 +820,19 @@
     font-size: var(--text-eyebrow);
   }
 
-  /* Si la etiqueta y los controles no caben en la misma línea, la etiqueta
-     pasa a ocupar su propia fila en lugar de comprimirse en una columna. */
+  /* En pantalla angosta la etiqueta ocupa su propia fila completa y debajo
+     quedan el precio unitario, el +/- y el subtotal. */
   .package-card__line {
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label    label"
+      "controls subtotal"
+      "unit     unit";
+    gap: 6px var(--space-3);
   }
 
-  .package-card__line-label {
-    flex: 1 1 150px;
-    min-width: 0;
-  }
-
-  .package-card__line-controls {
-    flex: none;
-    margin-left: auto;
+  .package-card__line-unit {
+    order: 3;
   }
 
   .package-card__total {
