@@ -1,0 +1,21 @@
+/* Monacua Ice — motion tokens. Transform + opacity only. */
+:root{
+  --ease:ease; /* @kind other */
+  --duration-fast:0.18s; /* @kind other */
+  --duration-reveal:0.62s; /* @kind other */
+  --transition-control:transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+  --lift-hover:translateY(-2px); /* @kind other */
+  --lift-hover-sm:translateY(-1px); /* @kind other */
+  --press-scale:scale(0.98); /* @kind other */
+  --reveal-offset:translateY(14px); /* @kind other */
+}
+@media (prefers-reduced-motion: reduce){
+  :root{
+    --duration-fast:0.01ms; /* @kind other */
+    --duration-reveal:0.01ms; /* @kind other */
+    --lift-hover:none; /* @kind other */
+    --lift-hover-sm:none; /* @kind other */
+    --press-scale:none; /* @kind other */
+    --reveal-offset:none; /* @kind other */
+  }
+}
