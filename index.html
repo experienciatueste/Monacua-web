@@ -1,391 +1,419 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Monacua Ice · Hielos Claritas</title>
+<meta name="description" content="Suministro de hielo para hogares, eventos, comercios y empresas. Calcula cuánto hielo necesitas y cotiza por WhatsApp.">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
-<x-dc>
-<!-- @template name="Landing Monacua.info" description="Página de marca y producto: hero, presentaciones, calculadora, empresas, FAQ y CTA final." -->
-<helmet><script src="./ds-base.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#fbfbfd;color:#24243b;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%}a{color:#302e5d}a:hover{color:#6868ac}::selection{color:#fff;background:#6868ac}:focus-visible{outline:3px solid #413f85;outline-offset:4px}summary::-webkit-details-marker{display:none}@keyframes monacua-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion: reduce){.monacua-marquee-track{animation:none !important}}html:root{--whatsapp:#25D366;--brand-primary:#6667AB !important}</style></helmet>
-<header style="position:sticky;top:0;z-index:20;min-height:76px;border-bottom:1px solid rgba(222,223,235,0.9);background:rgba(251,251,253,0.94);backdrop-filter:blur(18px)">
-<div style="display:flex;align-items:center;gap:28px;width:min(1200px,calc(100% - 48px));min-height:76px;margin-inline:auto">
-<a href="#inicio" style="display:inline-flex;align-items:flex-end;gap:8px;flex:none;text-decoration:none"><img src="assets/monacua-wordmark.png" alt="Monacua" style="width:142px"></a>
-<nav aria-label="Navegación principal" style="display:flex;align-items:center;gap:2px;margin-left:auto">
-<a href="#productos" style="padding:10px 11px;border-radius:999px;color:#606176;font-size:12px;font-weight:700;text-decoration:none" style-hover="background:#efeffb;color:#302e5d">Presentaciones</a>
-<a href="#calculadora" style="padding:10px 11px;border-radius:999px;color:#606176;font-size:12px;font-weight:700;text-decoration:none" style-hover="background:#efeffb;color:#302e5d">Calcula tu pedido</a>
-<a href="#empresas" style="padding:10px 11px;border-radius:999px;color:#606176;font-size:12px;font-weight:700;text-decoration:none" style-hover="background:#efeffb;color:#302e5d">Para empresas</a>
-<a href="#preguntas" style="padding:10px 11px;border-radius:999px;color:#606176;font-size:12px;font-weight:700;text-decoration:none" style-hover="background:#efeffb;color:#302e5d">Preguntas frecuentes</a>
-</nav>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.Button" variant="dark" size="sm" href="{{ whatsappUrl }}" target="_blank" rel="noopener" hint-size="200px,42px">Cotizar por WhatsApp</x-import>
-</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#inicio" class="site-header__logo">
+      <img src="assets/monacua-wordmark.png" alt="Monacua">
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="#productos">Presentaciones</a>
+      <a href="#calculadora">Calcula tu pedido</a>
+      <a href="#empresas">Para empresas</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+    </nav>
+    <a class="btn btn--dark btn--sm" href="https://wa.me/573102682677?text=Hola%2C%20quiero%20cotizar%20hielo" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+  </div>
 </header>
-<main style="position:relative;width:100%;background-color:var(--brand-soft)">
-<section id="inicio" style="width:100%;background:#041326">
-<div style="position:relative;min-height:640px;overflow:hidden;isolation:isolate">
-<img src="assets/hero-monacua-fondo-v2.png" alt="" aria-hidden="true" style="position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg,rgba(2,13,29,0.28) 0%,rgba(2,13,29,0.05) 54%,rgba(2,13,29,0.02) 100%),linear-gradient(180deg,rgba(2,13,29,0.02) 46%,rgba(2,13,29,0.1) 74%,rgba(2,13,29,0.58) 100%); left: -48px; top: -23px"><div aria-hidden="true" style="position:absolute;z-index:2;right:clamp(8px,2.4vw,64px);bottom:0;height:min(88%,580px);pointer-events:none">
-<img src="assets/hero-bolsa-claritas-30kg.png" alt="" style="display:block;height:100%;width:auto;filter:drop-shadow(0 30px 30px rgba(1,12,28,0.38))">
 
-</div><img src="assets/hero-bolsa-monacua-1kg.png" alt="" style="position: absolute; left: 509px; height: 64%; width: auto; filter: drop-shadow(0 26px 24px rgba(1,12,28,0.34)); transform: rotate(-1.6deg); top: 237px"></div>
+<main>
 
-<div style="position:absolute;z-index:3;top:104px;left:clamp(12px,2vw,32px);width:min(40vw,560px)">
-<img src="assets/monacua-wordmark.png" alt="Monacua" style="width:clamp(250px,26vw,410px);margin-bottom:16px;filter:brightness(0) invert(1)">
-<h1 style="margin:0;color:#ffffff;font-size:clamp(42px,5vw,76px);font-weight:800;letter-spacing:-0.07em;line-height:0.94"><span style="display:block">Dinos cuántas</span><span style="display:block">personas.</span><span style="display:block">Nosotros ponemos el</span><span style="display:block;color:#b9b2ff">hielo.</span></h1>
-</div>
+  <section id="inicio" class="hero">
+    <div class="hero__stage">
+      <img class="hero__bg" src="assets/hero-monacua-fondo-v2.png" alt="" aria-hidden="true">
+      <div class="hero__scrim" aria-hidden="true"></div>
 
-<a href="#calculadora" style="position:absolute;z-index:4;bottom:clamp(24px,4.2vw,50px);left:clamp(32px,5.7vw,96px);display:inline-flex;min-height:48px;align-items:center;padding:0 18px;border:1px solid rgba(255,255,255,0.56);border-radius:999px;color:#ffffff;background:rgba(4,19,38,0.76);box-shadow:0 12px 28px rgba(1,11,24,0.24);backdrop-filter:blur(10px);font-size:13px;font-weight:800;text-decoration:none" style-hover="background:rgba(104,104,172,0.92);transform:translateY(-2px)">Calcula tu pedido</a>
-</div>
-</section>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;width:min(1200px,calc(100% - 48px));margin-inline:auto;padding-block:28px;border-top:1px solid #dedfeb;border-bottom:1px solid #dedfeb">
-<div style="display:grid;gap:6px;align-content:start"><strong style="color:#302e5d;font-size:14px">Abastecimiento</strong><span style="color:#606176;font-size:12px;line-height:1.5">Formatos para pedidos pequeños, eventos y operaciones recurrentes.</span></div>
-<div style="display:grid;gap:6px;align-content:start"><strong style="color:#302e5d;font-size:14px">Confianza</strong><span style="color:#606176;font-size:12px;line-height:1.5">Información clara para elegir antes de solicitar tu pedido.</span></div>
-<div style="display:grid;gap:6px;align-content:start"><strong style="color:#302e5d;font-size:14px">Facilidad</strong><span style="color:#606176;font-size:12px;line-height:1.5">Calcula una cantidad inicial en pocos pasos.</span></div>
-<div style="display:grid;gap:6px;align-content:start"><strong style="color:#302e5d;font-size:14px">Cumplimiento</strong><span style="color:#606176;font-size:12px;line-height:1.5">Coordina disponibilidad, transporte y entrega directamente.</span></div>
-</div>
+      <div class="hero__bags" aria-hidden="true">
+        <img class="hero__bag-front" src="assets/hero-bolsa-claritas-30kg.png" alt="">
+      </div>
+      <img class="hero__bag-side" src="assets/hero-bolsa-monacua-1kg.png" alt="" aria-hidden="true">
 
-<section id="productos" style="width: min(1200px,calc(100% - 48px)); margin-inline: auto; padding-block: 112px; background-color: var(--brand-soft)">
-<div style="max-width:650px;margin-bottom:52px">
-<p style="margin:0 0 17px;color:#6868ac;font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase">Presentaciones</p>
-<h2 style="margin:0 0 16px;color:#302e5d;font-size:clamp(38px,4.4vw,60px);font-weight:700;letter-spacing:-0.065em;line-height:1.02">Una presentación para cada necesidad.</h2>
-<p style="max-width:590px;margin:0;color:#606176;font-size:16px;line-height:1.6">Desde pedidos pequeños hasta abastecimiento comercial, encuentra el formato que mejor se adapta a tu consumo.</p>
-</div>
-<div style="position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(28px,4.6vw,68px)">
+      <div class="hero__copy">
+        <img class="hero__wordmark" src="assets/monacua-wordmark.png" alt="Monacua">
+        <h1 class="hero__title">
+          <span>Dinos cuántas</span>
+          <span>personas.</span>
+          <span>Nosotros ponemos el</span>
+          <span class="is-accent">hielo.</span>
+        </h1>
+      </div>
 
-<x-import component-from-global-scope="MonacuaFlip.ProductCard3D" from="./product-card-3d.js" style="z-index:1;min-width:0" image="./assets/producto-1kg.png" image-offset-y="{{ 10 }}" image-alt="Bolsa de hielo de 1 kg" image-width="78%" image-back="./assets/hero-bolsa-monacua-1kg.png" image-back-alt="Bolsa Monacua de hielo de 1 kg" image-back-width="76%" figure-height="{{ figureHeight }}" label="Bolsa de 1 kg" title="Práctica para momentos cotidianos." description="Una presentación cómoda para consumo personal, reuniones pequeñas o para complementar el hielo que ya tienes." ideal-for="Hogares, paseos y reuniones pequeñas." price="$2.500" hint-size="100%,700px"></x-import>
-<x-import component-from-global-scope="MonacuaFlip.ProductCard3D" from="./product-card-3d.js" style="z-index:1;min-width:0" image="./assets/producto-2-5kg.png" image-align="center" image-alt="Bolsa de hielo de 2,5 kg" image-width="88%" image-back="./assets/producto-2-5kg-reverso.png" image-back-alt="Reverso de la bolsa Monacua de hielo de 2,5 kg" image-back-width="86%" figure-height="{{ figureHeight }}" label="Bolsa de 2,5 kg" title="El equilibrio entre comodidad y cantidad." description="Fácil de almacenar, manipular y distribuir. Ideal cuando necesitas una cantidad moderada sin ocupar demasiado espacio." ideal-for="Hogares, cafeterías, reuniones y pequeños negocios." price="$5.000" hint-size="100%,700px"></x-import>
-<x-import component-from-global-scope="MonacuaFlip.ProductCard3D" from="./product-card-3d.js" style="z-index:1;min-width:0" image="./assets/producto-4kg.png" image-align="center" image-alt="Bolsa de hielo de 4 kg" image-width="100%" image-back="./assets/producto-4kg-reverso-v4.png" image-back-alt="Reverso de la bolsa Monacua de hielo de 4 kg" image-back-width="98%" figure-height="{{ figureHeight }}" label="Bolsa de 4 kg" title="Más hielo para compartir." description="Una presentación de mayor capacidad para celebraciones, establecimientos y actividades que requieren más disponibilidad." ideal-for="Fiestas, restaurantes, bares, cafeterías y comercios." price="$7.000" hint-size="100%,700px"></x-import>
-</div>
-<div style="margin-top:88px">
-<div style="display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:26px">
-<div><p style="margin:0 0 17px;color:#6868ac;font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase">Catálogo</p><h3 style="margin:0;color:#302e5d;font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-0.04em;line-height:1.04">Formatos y valores de referencia.</h3></div>
-<p style="max-width:360px;margin:0;color:#606176;font-size:13px;line-height:1.5">Confirma disponibilidad, transporte y valor final según la ubicación y las condiciones del pedido.</p>
-</div>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.CatalogTable" rows="{{ catalogRows }}" caption="Formatos de hielo y precios de referencia" hint-size="100%,320px"></x-import>
-</div>
-</section><section id="calculadora" style="background:#f2f4fb;padding-block:112px">
-<div style="width:min(1200px,calc(100% - 48px));margin-inline:auto">
-<div style="max-width:650px;margin-bottom:52px">
-<p style="margin:0 0 17px;color:#6868ac;font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase">Calcula tu pedido</p>
-<h2 style="margin:0 0 16px;color:#302e5d;font-size:clamp(38px,4.4vw,60px);font-weight:700;letter-spacing:-0.065em;line-height:1.02">Calcula cuánto hielo puedes necesitar.</h2>
-<p style="max-width:590px;margin:0;color:#606176;font-size:16px;line-height:1.6">Cuéntanos para qué lo necesitas, cuántas personas asistirán y qué tipo de bebidas vas a manejar.</p>
-</div>
-<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,0.9fr);gap:24px;align-items:start">
-<form style="padding: clamp(26px,4vw,46px); border: 1px solid #dedfeb; border-radius: 24px; background: #ffffff; box-shadow: 0 12px 32px rgba(48,46,93,0.08); width: 635px; height: 1056px">
-<fieldset style="min-width:0;margin:0 0 28px;padding:0;border:0">
-<legend style="margin-bottom:12px;padding:0;color:#302e5d;font-size:15px;font-weight:700">¿Para qué necesitas hielo?</legend>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ settings }}" as="opt" hint-placeholder-count="3"><x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.ChoiceChip" selected="{{ opt.selected }}" onClick="{{ opt.select }}" hint-size="150px,44px">{{ opt.label }}</x-import></sc-for>
-</div>
-</fieldset>
-<div style="margin:0 0 26px">
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:2px">
-<label for="cal-personas" style="color:#302e5d;font-size:15px;font-weight:700">¿Cuántas personas?</label>
-<span style="color:#6868ac;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:700;letter-spacing:0.04em">{{ peopleLabel }}</span>
-</div>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.RangeField" id="cal-personas" value="{{ people }}" min="{{ 1 }}" max="{{ 500 }}" onChange="{{ setPeople }}" aria-label="Cantidad de personas" hint-size="100%,26px"></x-import>
-</div>
-<div style="margin:0 0 28px">
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:2px">
-<label for="cal-horas" style="color:#302e5d;font-size:15px;font-weight:700">¿Cuántas horas?</label>
-<span style="color:#6868ac;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:700;letter-spacing:0.04em">{{ hoursLabel }}</span>
-</div>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.RangeField" id="cal-horas" value="{{ hours }}" min="{{ 1 }}" max="{{ 12 }}" onChange="{{ setHours }}" aria-label="Duración en horas" hint-size="100%,26px"></x-import>
-</div>
-<fieldset style="min-width:0;margin:0 0 28px;padding:0;border:0">
-<legend style="margin-bottom:12px;padding:0;color:#302e5d;font-size:15px;font-weight:700">¿Qué bebidas habrá?</legend>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ beverages }}" as="opt" hint-placeholder-count="4"><x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.ChoiceChip" selected="{{ opt.selected }}" onClick="{{ opt.select }}" hint-size="110px,44px">{{ opt.label }}</x-import></sc-for>
-</div>
-</fieldset>
-<fieldset style="min-width:0;margin:0 0 28px;padding:0;border:0">
-<legend style="margin-bottom:12px;padding:0;color:#302e5d;font-size:15px;font-weight:700">¿Dónde será?</legend>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ locations }}" as="opt" hint-placeholder-count="3"><x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.ChoiceChip" selected="{{ opt.selected }}" onClick="{{ opt.select }}" hint-size="110px,44px">{{ opt.label }}</x-import></sc-for>
-</div>
-</fieldset>
-<fieldset style="min-width:0;margin:0 0 28px;padding:0;border:0">
-<legend style="margin-bottom:12px;padding:0;color:#302e5d;font-size:15px;font-weight:700">¿Enfriar botellas (neveras)?</legend>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ bottleOptions }}" as="opt" hint-placeholder-count="2"><x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.ChoiceChip" selected="{{ opt.selected }}" onClick="{{ opt.select }}" hint-size="74px,44px">{{ opt.label }}</x-import></sc-for>
-</div>
-</fieldset>
-<fieldset style="min-width:0;margin:0 0 28px;padding:0;border:0">
-<legend style="margin-bottom:12px;padding:0;color:#302e5d;font-size:15px;font-weight:700">¿Hielo para los vasos?</legend>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ glassOptions }}" as="opt" hint-placeholder-count="2"><x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.ChoiceChip" selected="{{ opt.selected }}" onClick="{{ opt.select }}" hint-size="74px,44px">{{ opt.label }}</x-import></sc-for>
-</div>
-</fieldset><p style="margin:0;color:#77798c;font-size:12px;line-height:1.45">La estimación se actualiza a medida que ajustas las opciones.</p>
+      <a href="#calculadora" class="hero__cta">Calcula tu pedido</a>
+    </div>
+  </section>
 
-</form>
-<aside style="min-width:0;position:sticky;top:96px">
-<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.EstimateCard" kg="{{ totalKg }}" summary="Una referencia inicial para organizar tu pedido." breakdown="{{ breakdown }}" hint-size="100%,340px"></x-import>
-<div style="position:relative;margin-top:14px;padding:28px 24px 24px;border:2px solid var(--brand-primary);border-radius:24px;background:#ffffff;box-shadow:0 12px 24px rgba(102,103,171,0.16)">
-<span style="position:absolute;top:-16px;left:24px;padding:8px 16px;border-radius:999px;background:var(--brand-primary);color:#fff;font-size:11px;font-weight:800;letter-spacing:0.04em">Tu paquete más económico</span>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-<sc-for list="{{ pkgCategoryTabs }}" as="tab" hint-placeholder-count="4"><x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.ChoiceChip" selected="{{ tab.selected }}" onClick="{{ tab.select }}" hint-size="90px,40px">{{ tab.label }}</x-import></sc-for>
-</div>
-<div style="display:grid;gap:2px">
-<sc-for list="{{ pkgLines }}" as="line" hint-placeholder-count="3">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #efeffb">
-<strong style="color:#302e5d;font-size:15px;font-weight:700">{{ line.label }}</strong>
-<div style="display:flex;align-items:center;gap:10px">
-<span style="color:#9496a8;font-size:13px;text-decoration:line-through">{{ line.priceFmt }}</span>
-<button type="button" onClick="{{ line.dec }}" aria-label="Quitar uno" style="display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:50%;background:#fff;color:#302e5d;font-size:16px;font-weight:700;cursor:pointer">−</button>
-<span style="min-width:16px;text-align:center;color:#302e5d;font-family:var(--mono);font-size:15px;font-weight:700">{{ line.qty }}</span>
-<button type="button" onClick="{{ line.inc }}" aria-label="Agregar uno" style="display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:50%;background:#fff;color:#302e5d;font-size:16px;font-weight:700;cursor:pointer">+</button>
-</div>
-</div>
-</sc-for>
-</div>
-<p style="margin:14px 0 0;color:#9496a8;font-family:var(--mono);font-size:12px;line-height:1.5">{{ pkgCoverageNote }}</p>
-<p style="margin:18px 0 0;color:var(--brand-primary);font-family:var(--mono);font-size:38px;font-weight:800;letter-spacing:-0.02em">{{ pkgTotalPrice }}</p>
-<sc-if value="{{ pkgSavings }}" hint-placeholder-val="{{ true }}"><p style="margin:8px 0 0;color:#187548;font-size:14px;font-weight:700">{{ pkgSavings }}</p></sc-if>
-<p style="margin:8px 0 22px;color:#9496a8;font-family:var(--mono);font-size:11px;line-height:1.5">Entrega &lt; 24 h · el envío se coordina por WhatsApp según tu zona</p>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.WhatsAppQuoteLink" wide="{{ true }}" message="{{ whatsappMessage }}" dc-props="{{ waButtonProps }}" hint-size="100%,52px"></x-import>
-<div style="margin-top:10px">
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.Button" variant="quiet" wide="{{ true }}" onClick="{{ addToCart }}" hint-size="100%,52px">{{ cartLabel }}</x-import>
-</div>
-<button type="button" onClick="{{ copyLink }}" style="display:block;margin:14px auto 0;padding:0;border:0;background:none;color:#77798c;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline">{{ linkLabel }}</button>
-</div>
-</div>
-<p style="max-width:65ch;margin:15px 6px 0;color:#77798c;font-size:11px;line-height:1.5">Esta calculadora ofrece una cantidad aproximada. El consumo puede variar según la temperatura, la duración, el almacenamiento, el tipo de bebidas y la forma de utilización.</p>
-</aside>
-</div>
-</div>
-<div style="border-top:1px solid #dedfeb;border-bottom:1px solid #dedfeb;background:#fbfbfd;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)">
-<div class="monacua-marquee-track" style="display:flex;width:max-content;align-items:center;gap:28px;padding-block:24px;animation:monacua-marquee 26s linear infinite" style-hover="animation-play-state:paused">
-<sc-for list="{{ useCasesLoop }}" as="uc" hint-placeholder-count="18">
-<span style="flex:none;color:#9496a8;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase">{{ uc }}</span>
-<span aria-hidden="true" style="flex:none;color:#c8cbe0">·</span>
-</sc-for>
-</div>
-</div>
-<section id="empresas" style="display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(48px,9vw,120px);align-items:start;width:min(1200px,calc(100% - 48px));margin-inline:auto;padding-block:112px">
-<div style="max-width:520px">
-<p style="margin:0 0 17px;color:#6868ac;font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase">Para empresas</p>
-<h2 style="margin:0 0 18px;color:#302e5d;font-size:clamp(38px,4.4vw,60px);font-weight:700;letter-spacing:-0.065em;line-height:1.02">Hielo para que tu operación no se detenga.</h2>
-<p style="max-width:590px;margin:0 0 28px;color:#606176;font-size:16px;line-height:1.6">Atendemos negocios que necesitan abastecimiento programado o recurrente. Te ayudamos a definir las presentaciones, cantidades y frecuencia de entrega más convenientes para tu operación.</p>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.Button" variant="primary" href="{{ whatsappBusinessUrl }}" target="_blank" rel="noopener" hint-size="260px,52px">Solicitar atención empresarial</x-import>
-</div>
-<ul style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0;list-style:none;border-top:1px solid #dedfeb">
-<li style="padding:20px 0;border-bottom:1px solid #dedfeb;color:#302e5d;font-size:15px;font-weight:700">Restaurantes y cafeterías</li>
-<li style="padding:20px 0;border-bottom:1px solid #dedfeb;color:#302e5d;font-size:15px;font-weight:700">Hoteles y alojamientos</li>
-<li style="padding:20px 0;border-bottom:1px solid #dedfeb;color:#302e5d;font-size:15px;font-weight:700">Bares y discotecas</li>
-<li style="padding:20px 0;border-bottom:1px solid #dedfeb;color:#302e5d;font-size:15px;font-weight:700">Supermercados y distribuidores</li>
-<li style="padding:20px 0;border-bottom:1px solid #dedfeb;color:#302e5d;font-size:15px;font-weight:700">Eventos y servicios de catering</li>
-<li style="padding:20px 0;border-bottom:1px solid #dedfeb;color:#302e5d;font-size:15px;font-weight:700">Pescaderías y conservación de alimentos</li>
-<li style="padding:20px 0;border-bottom:1px solid #dedfeb;color:#302e5d;font-size:15px;font-weight:700">Empresas e instituciones</li>
-</ul>
-</section>
-<section id="preguntas" style="display:grid;grid-template-columns:minmax(0,0.78fr) minmax(0,1.22fr);gap:clamp(48px,9vw,120px);align-items:start;width:min(1200px,calc(100% - 48px));margin-inline:auto;padding-block:112px;border-top:1px solid #dedfeb">
-<div>
-<p style="margin:0 0 17px;color:#6868ac;font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase">Preguntas frecuentes</p>
-<h2 style="margin:0;color:#302e5d;font-size:clamp(38px,4.4vw,60px);font-weight:700;letter-spacing:-0.065em;line-height:1.02">Lo esencial antes de pedir.</h2>
-</div>
-<div style="border-top:1px solid #dedfeb">
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.FaqItem" question="¿Cuánto hielo necesito?" hint-size="100%,68px">Depende del número de personas, la duración de la actividad, el tipo de bebidas, la temperatura y si lo utilizarás para servir o para enfriar. Usa la calculadora para obtener una primera estimación.</x-import>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.FaqItem" question="¿Qué presentación me conviene?" hint-size="100%,68px">Las bolsas pequeñas son prácticas para consumo inmediato y reuniones. Los formatos de mayor volumen pueden ser más convenientes para eventos, negocios, conservación y pedidos recurrentes.</x-import>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.FaqItem" question="¿La cantidad calculada es definitiva?" hint-size="100%,68px">No. Es una recomendación inicial. El equipo confirmará contigo la cantidad, disponibilidad, presentación y condiciones de entrega antes de cerrar el pedido.</x-import>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.FaqItem" question="¿Realizan entregas?" hint-size="100%,68px">Coordinamos la entrega según tu ubicación y el tamaño del pedido. La cobertura, el horario y el valor del transporte se confirman directamente.</x-import>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.FaqItem" question="¿Atienden empresas?" hint-size="100%,68px">Sí. Atendemos restaurantes, hoteles, bares, cafeterías, comercios, eventos y otros negocios que necesitan abastecimiento frecuente.</x-import>
-</div>
-</section>
-<section id="contacto" style="display:flex;align-items:center;justify-content:space-between;gap:40px;width:min(1200px,calc(100% - 48px));margin-inline:auto;margin-bottom:112px;padding:clamp(34px,5vw,62px);border:1px solid #dedfeb;border-radius:24px;background:#efeffb">
-<div>
-<p style="margin:0 0 17px;color:#6868ac;font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase">Siguiente paso</p>
-<h2 style="max-width:620px;margin:0 0 15px;color:#302e5d;font-size:clamp(38px,4.4vw,60px);font-weight:700;letter-spacing:-0.065em;line-height:1.02">Que el hielo nunca sea lo que te falte.</h2>
-<p style="max-width:590px;margin:0;color:#606176;font-size:16px;line-height:1.6">Calcula tu pedido o habla directamente con nuestro equipo para confirmar la presentación, disponibilidad y entrega.</p>
-</div>
-<div style="display:flex;flex:none;flex-wrap:wrap;gap:10px">
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.Button" variant="light" href="#calculadora" hint-size="200px,52px">Calcular mi pedido ↗</x-import>
-<x-import component-from-global-scope="MonacuaIceDesignSystem_756ee1.Button" variant="outlineLight" href="{{ whatsappUrl }}" target="_blank" rel="noopener" hint-size="200px,52px">Hablar por WhatsApp</x-import>
-</div>
-</section>
-</section></main>
-<footer style="display:flex;justify-content:space-between;gap:32px;width:min(1200px,calc(100% - 48px));margin-inline:auto;padding-block:52px 62px">
-<div>
-<a href="#inicio" style="display:grid;gap:4px;text-decoration:none"><strong style="color:#302e5d;font-size:18px;font-weight:800;letter-spacing:-0.04em;line-height:1">Hielos Claritas</strong><span style="color:#6868ac;font-size:10px;font-weight:750;letter-spacing:0.08em">· Una marca de Monacua</span></a>
-<p style="max-width:380px;margin:14px 0 0;color:#606176;font-size:12px;line-height:1.5">Soluciones de hielo para hogares, eventos, comercios y empresas.</p>
-</div>
-<nav aria-label="Enlaces del pie de página" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 20px;color:#606176;font-size:12px">
-<a href="#productos" style="color:inherit;text-decoration:none">Presentaciones</a>
-<a href="#calculadora" style="color:inherit;text-decoration:none">Calculadora</a>
-<a href="#empresas" style="color:inherit;text-decoration:none">Atención empresarial</a>
-<a href="#preguntas" style="color:inherit;text-decoration:none">Preguntas frecuentes</a>
-</nav>
+  <div class="container highlights">
+    <div class="highlights__item">
+      <strong>Abastecimiento</strong>
+      <span>Formatos para pedidos pequeños, eventos y operaciones recurrentes.</span>
+    </div>
+    <div class="highlights__item">
+      <strong>Confianza</strong>
+      <span>Información clara para elegir antes de solicitar tu pedido.</span>
+    </div>
+    <div class="highlights__item">
+      <strong>Facilidad</strong>
+      <span>Calcula una cantidad inicial en pocos pasos.</span>
+    </div>
+    <div class="highlights__item">
+      <strong>Cumplimiento</strong>
+      <span>Coordina disponibilidad, transporte y entrega directamente.</span>
+    </div>
+  </div>
+
+  <section id="productos" class="container products">
+    <div class="section-intro">
+      <p class="eyebrow">Presentaciones</p>
+      <h2 class="section-intro__title">Una presentación para cada necesidad.</h2>
+      <p class="section-intro__description">Desde pedidos pequeños hasta abastecimiento comercial, encuentra el formato que mejor se adapta a tu consumo.</p>
+    </div>
+
+    <div class="products__grid">
+
+      <article class="product-card">
+        <figure class="product-card__figure">
+          <div class="product-card__flipper">
+            <div class="product-card__face">
+              <img src="assets/producto-1kg.png" alt="Bolsa de hielo de 1 kg" loading="lazy" decoding="async" style="--w:78%;--offset-y:10px">
+            </div>
+            <div class="product-card__face product-card__face--back">
+              <img src="assets/hero-bolsa-monacua-1kg.png" alt="Bolsa Monacua de hielo de 1 kg" loading="lazy" decoding="async" style="--w:76%;--offset-y:10px">
+            </div>
+          </div>
+        </figure>
+        <div class="product-card__body">
+          <p class="product-card__label">Bolsa de 1 kg</p>
+          <h3 class="product-card__title">Práctica para momentos cotidianos.</h3>
+          <p class="product-card__description">Una presentación cómoda para consumo personal, reuniones pequeñas o para complementar el hielo que ya tienes.</p>
+          <p class="product-card__ideal-for"><strong>Ideal para:</strong> Hogares, paseos y reuniones pequeñas.</p>
+          <p class="product-card__price">
+            <span class="product-card__price-label">Precio de referencia</span>
+            <strong class="product-card__price-value">$2.500</strong>
+          </p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-card__figure">
+          <div class="product-card__flipper">
+            <div class="product-card__face product-card__face--center">
+              <img src="assets/producto-2-5kg.png" alt="Bolsa de hielo de 2,5 kg" loading="lazy" decoding="async" style="--w:88%">
+            </div>
+            <div class="product-card__face product-card__face--center product-card__face--back">
+              <img src="assets/producto-2-5kg-reverso.png" alt="Reverso de la bolsa Monacua de hielo de 2,5 kg" loading="lazy" decoding="async" style="--w:86%">
+            </div>
+          </div>
+        </figure>
+        <div class="product-card__body">
+          <p class="product-card__label">Bolsa de 2,5 kg</p>
+          <h3 class="product-card__title">El equilibrio entre comodidad y cantidad.</h3>
+          <p class="product-card__description">Fácil de almacenar, manipular y distribuir. Ideal cuando necesitas una cantidad moderada sin ocupar demasiado espacio.</p>
+          <p class="product-card__ideal-for"><strong>Ideal para:</strong> Hogares, cafeterías, reuniones y pequeños negocios.</p>
+          <p class="product-card__price">
+            <span class="product-card__price-label">Precio de referencia</span>
+            <strong class="product-card__price-value">$5.000</strong>
+          </p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-card__figure">
+          <div class="product-card__flipper">
+            <div class="product-card__face product-card__face--center">
+              <img src="assets/producto-4kg.png" alt="Bolsa de hielo de 4 kg" loading="lazy" decoding="async" style="--w:100%">
+            </div>
+            <div class="product-card__face product-card__face--center product-card__face--back">
+              <img src="assets/producto-4kg-reverso-v4.png" alt="Reverso de la bolsa Monacua de hielo de 4 kg" loading="lazy" decoding="async" style="--w:98%">
+            </div>
+          </div>
+        </figure>
+        <div class="product-card__body">
+          <p class="product-card__label">Bolsa de 4 kg</p>
+          <h3 class="product-card__title">Más hielo para compartir.</h3>
+          <p class="product-card__description">Una presentación de mayor capacidad para celebraciones, establecimientos y actividades que requieren más disponibilidad.</p>
+          <p class="product-card__ideal-for"><strong>Ideal para:</strong> Fiestas, restaurantes, bares, cafeterías y comercios.</p>
+          <p class="product-card__price">
+            <span class="product-card__price-label">Precio de referencia</span>
+            <strong class="product-card__price-value">$7.000</strong>
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="catalog">
+      <div class="catalog__header">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h3>Formatos y valores de referencia.</h3>
+        </div>
+        <p>Confirma disponibilidad, transporte y valor final según la ubicación y las condiciones del pedido.</p>
+      </div>
+
+      <div class="catalog-table-wrap">
+        <table class="catalog-table">
+          <caption class="sr-only">Formatos de hielo y precios de referencia</caption>
+          <thead>
+            <tr>
+              <th scope="col">Formato</th>
+              <th scope="col">Presentación</th>
+              <th scope="col">Peso</th>
+              <th scope="col">Valor de referencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bolsa</th><td>Presentación individual</td><td>1 kg</td><td>$2.500</td></tr>
+            <tr><th scope="row">Bolsa</th><td>Presentación individual</td><td>2,5 kg</td><td>$5.000</td></tr>
+            <tr><th scope="row">Bolsa</th><td>Presentación individual</td><td>4 kg</td><td>$7.000</td></tr>
+            <tr><th scope="row">Paca</th><td>10 bolsas de 1 kg</td><td>10 kg</td><td>$22.000</td></tr>
+            <tr><th scope="row">Paca</th><td>5 bolsas de 2,5 kg</td><td>12,5 kg</td><td>$22.000</td></tr>
+            <tr><th scope="row">Bulto</th><td>Presentación individual</td><td>10 kg</td><td>$18.000</td></tr>
+            <tr><th scope="row">Bulto</th><td>Presentación individual</td><td>30 kg</td><td>$45.000</td></tr>
+            <tr><th scope="row">Bloque cuarto</th><td>Presentación individual</td><td>15 kg</td><td>$15.000</td></tr>
+            <tr><th scope="row">Bloque medio</th><td>Presentación individual</td><td>30 kg</td><td>$28.000</td></tr>
+            <tr><th scope="row">Bloque completo</th><td>Presentación individual</td><td>60 kg</td><td>$50.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculadora" class="calculator">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Calcula tu pedido</p>
+        <h2 class="section-intro__title">Calcula cuánto hielo puedes necesitar.</h2>
+        <p class="section-intro__description">Cuéntanos para qué lo necesitas, cuántas personas asistirán y qué tipo de bebidas vas a manejar.</p>
+      </div>
+
+      <div class="calculator__grid">
+        <form class="calculator__form" id="calculator-form">
+
+          <fieldset class="field-group">
+            <legend>¿Para qué necesitas hielo?</legend>
+            <div class="chip-group" data-chip-group="setting">
+              <button type="button" class="chip" data-value="event" aria-pressed="true">🎉 Evento</button>
+              <button type="button" class="chip" data-value="birthday" aria-pressed="false">🎂 Cumpleaños</button>
+              <button type="button" class="chip" data-value="wedding" aria-pressed="false">💍 Matrimonio</button>
+              <button type="button" class="chip" data-value="hotel" aria-pressed="false">🏨 Hotel</button>
+              <button type="button" class="chip" data-value="restaurant" aria-pressed="false">🍽 Restaurante</button>
+              <button type="button" class="chip" data-value="bar" aria-pressed="false">🍸 Bar</button>
+              <button type="button" class="chip" data-value="club" aria-pressed="false">🎧 Discoteca</button>
+              <button type="button" class="chip" data-value="company" aria-pressed="false">🏢 Empresa</button>
+              <button type="button" class="chip" data-value="cafe" aria-pressed="false">☕ Cafetería</button>
+              <button type="button" class="chip" data-value="camping" aria-pressed="false">⛺ Camping</button>
+              <button type="button" class="chip" data-value="fishing" aria-pressed="false">🐟 Pesca</button>
+              <button type="button" class="chip" data-value="other" aria-pressed="false">✦ Otro</button>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field-row__header">
+              <label for="cal-personas">¿Cuántas personas?</label>
+              <span class="field-row__value" id="people-label">50 pers.</span>
+            </div>
+            <input type="range" id="cal-personas" class="range-field" min="1" max="500" value="50" aria-label="Cantidad de personas">
+          </div>
+
+          <div class="field-row field-row--tight">
+            <div class="field-row__header">
+              <label for="cal-horas">¿Cuántas horas?</label>
+              <span class="field-row__value" id="hours-label">5 h</span>
+            </div>
+            <input type="range" id="cal-horas" class="range-field" min="1" max="12" value="5" aria-label="Duración en horas">
+          </div>
+
+          <fieldset class="field-group">
+            <legend>¿Qué bebidas habrá?</legend>
+            <div class="chip-group" data-chip-group="beverages">
+              <button type="button" class="chip" data-value="sodas" aria-pressed="false">🥤 Gaseosas</button>
+              <button type="button" class="chip" data-value="beer" aria-pressed="false">🍺 Cervezas</button>
+              <button type="button" class="chip" data-value="spirits" aria-pressed="false">🥃 Licor</button>
+              <button type="button" class="chip" data-value="cocktails" aria-pressed="false">🍸 Cócteles</button>
+              <button type="button" class="chip" data-value="mixed" aria-pressed="true">✦ Mixto</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>¿Dónde será?</legend>
+            <div class="chip-group" data-chip-group="location">
+              <button type="button" class="chip" data-value="interior" aria-pressed="false">🏠 Interior</button>
+              <button type="button" class="chip" data-value="exterior" aria-pressed="true">⛅ Exterior</button>
+              <button type="button" class="chip" data-value="sun" aria-pressed="false">☀️ Al sol</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>¿Enfriar botellas (neveras)?</legend>
+            <div class="chip-group" data-chip-group="bottles">
+              <button type="button" class="chip" data-value="yes" aria-pressed="true">Sí</button>
+              <button type="button" class="chip" data-value="no" aria-pressed="false">No</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>¿Hielo para los vasos?</legend>
+            <div class="chip-group" data-chip-group="glasses">
+              <button type="button" class="chip" data-value="yes" aria-pressed="true">Sí</button>
+              <button type="button" class="chip" data-value="no" aria-pressed="false">No</button>
+            </div>
+          </fieldset>
+
+          <p class="calculator__form-note">La estimación se actualiza a medida que ajustas las opciones.</p>
+        </form>
+
+        <aside class="calculator__aside">
+          <div class="calculator__aside-stack">
+
+            <section class="estimate-card" aria-label="Estimado de hielo">
+              <div class="estimate-card__head">
+                <span>Tu pedido recomendado</span>
+                <span class="estimate-card__mark">HIELO</span>
+              </div>
+              <div class="estimate-card__figure">
+                <span class="estimate-card__kg" id="estimate-kg">80</span>
+                <small class="estimate-card__unit">kg aprox.</small>
+              </div>
+              <p class="estimate-card__summary">Una referencia inicial para organizar tu pedido.</p>
+              <ul class="estimate-card__breakdown">
+                <li><span>Servir bebidas</span><output id="bd-service"></output></li>
+                <li><span>Enfriar botellas</span><output id="bd-bottles"></output></li>
+                <li><span>Hielo para vasos</span><output id="bd-glasses"></output></li>
+                <li><span>Clima</span><output id="bd-climate"></output></li>
+                <li><span>Margen de seguridad</span><output id="bd-safety"></output></li>
+              </ul>
+            </section>
+
+            <div class="package-card">
+              <span class="package-card__ribbon">Tu paquete más económico</span>
+
+              <div class="package-card__tabs chip-group" data-chip-group="pkgCategory">
+                <button type="button" class="chip" data-value="auto" aria-pressed="true">✦ Automático</button>
+                <button type="button" class="chip" data-value="bags" aria-pressed="false">Bolsas</button>
+                <button type="button" class="chip" data-value="bultos" aria-pressed="false">Bultos</button>
+                <button type="button" class="chip" data-value="bloques" aria-pressed="false">Bloques</button>
+              </div>
+
+              <div class="package-card__lines" id="package-lines"></div>
+
+              <p class="package-card__coverage" id="package-coverage"></p>
+              <p class="package-card__total" id="package-total"></p>
+              <p class="package-card__savings" id="package-savings" hidden></p>
+              <p class="package-card__delivery-note">Entrega &lt; 24 h · el envío se coordina por WhatsApp según tu zona</p>
+
+              <a class="btn btn--whatsapp-outline btn--wide" id="whatsapp-quote-btn" target="_blank" rel="noopener" href="https://wa.me/573102682677">Solicitar cotización por WhatsApp</a>
+
+              <div class="package-card__cart">
+                <button type="button" class="btn btn--quiet btn--wide" id="add-to-cart-btn">Agregar al carrito</button>
+              </div>
+
+              <button type="button" class="package-card__copy-link" id="copy-link-btn">Copiar enlace de esta configuración</button>
+            </div>
+
+          </div>
+
+          <p class="calculator__disclaimer">Esta calculadora ofrece una cantidad aproximada. El consumo puede variar según la temperatura, la duración, el almacenamiento, el tipo de bebidas y la forma de utilización.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-track" id="marquee-track">
+        <!-- Generado por js/app.js a partir de USE_CASES (se necesita duplicar la lista
+             para el bucle continuo de la animación). -->
+      </div>
+    </div>
+  </section>
+
+  <section id="empresas" class="container companies">
+    <div class="companies__copy">
+      <p class="eyebrow">Para empresas</p>
+      <h2 class="section-intro__title">Hielo para que tu operación no se detenga.</h2>
+      <p class="section-intro__description">Atendemos negocios que necesitan abastecimiento programado o recurrente. Te ayudamos a definir las presentaciones, cantidades y frecuencia de entrega más convenientes para tu operación.</p>
+      <a class="btn btn--primary" href="https://wa.me/573102682677?text=Hola%2C%20quiero%20solicitar%20atenci%C3%B3n%20empresarial" target="_blank" rel="noopener">Solicitar atención empresarial</a>
+    </div>
+    <ul class="companies__list">
+      <li>Restaurantes y cafeterías</li>
+      <li>Hoteles y alojamientos</li>
+      <li>Bares y discotecas</li>
+      <li>Supermercados y distribuidores</li>
+      <li>Eventos y servicios de catering</li>
+      <li>Pescaderías y conservación de alimentos</li>
+      <li>Empresas e instituciones</li>
+    </ul>
+  </section>
+
+  <section id="preguntas" class="container faq">
+    <div>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 class="section-intro__title">Lo esencial antes de pedir.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary><span class="faq-item__question">¿Cuánto hielo necesito?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+        <p>Depende del número de personas, la duración de la actividad, el tipo de bebidas, la temperatura y si lo utilizarás para servir o para enfriar. Usa la calculadora para obtener una primera estimación.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__question">¿Qué presentación me conviene?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+        <p>Las bolsas pequeñas son prácticas para consumo inmediato y reuniones. Los formatos de mayor volumen pueden ser más convenientes para eventos, negocios, conservación y pedidos recurrentes.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__question">¿La cantidad calculada es definitiva?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+        <p>No. Es una recomendación inicial. El equipo confirmará contigo la cantidad, disponibilidad, presentación y condiciones de entrega antes de cerrar el pedido.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__question">¿Realizan entregas?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+        <p>Coordinamos la entrega según tu ubicación y el tamaño del pedido. La cobertura, el horario y el valor del transporte se confirman directamente.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__question">¿Atienden empresas?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
+        <p>Sí. Atendemos restaurantes, hoteles, bares, cafeterías, comercios, eventos y otros negocios que necesitan abastecimiento frecuente.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contacto" class="container cta-banner">
+    <div>
+      <p class="eyebrow">Siguiente paso</p>
+      <h2 class="section-intro__title cta-banner__title">Que el hielo nunca sea lo que te falte.</h2>
+      <p class="section-intro__description">Calcula tu pedido o habla directamente con nuestro equipo para confirmar la presentación, disponibilidad y entrega.</p>
+    </div>
+    <div class="cta-banner__actions">
+      <a class="btn btn--light" href="#calculadora">Calcular mi pedido ↗</a>
+      <a class="btn btn--outline-light" href="https://wa.me/573102682677?text=Hola%2C%20quiero%20cotizar%20hielo" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container site-footer">
+  <div>
+    <a href="#inicio" class="site-footer__brand">
+      <strong>Hielos Claritas</strong>
+      <span>· Una marca de Monacua</span>
+    </a>
+    <p class="site-footer__tagline">Soluciones de hielo para hogares, eventos, comercios y empresas.</p>
+  </div>
+  <nav class="footer-nav" aria-label="Enlaces del pie de página">
+    <a href="#productos">Presentaciones</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#empresas">Atención empresarial</a>
+    <a href="#preguntas">Preguntas frecuentes</a>
+  </nav>
 </footer>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-const FORMATS = {
-  bag1: { w: 1, p: 2500, label: 'Bolsa de 1 kg', detail: 'Presentación individual', s: 'bolsa de 1 kg', pl: 'bolsas de 1 kg' },
-  bag25: { w: 2.5, p: 5000, label: 'Bolsa de 2,5 kg', detail: 'Presentación individual', s: 'bolsa de 2,5 kg', pl: 'bolsas de 2,5 kg' },
-  bag4: { w: 4, p: 7000, label: 'Bolsa de 4 kg', detail: 'Presentación individual', s: 'bolsa de 4 kg', pl: 'bolsas de 4 kg' },
-  bulk10: { w: 10, p: 18000, label: 'Bulto de 10 kg', detail: 'Presentación individual', s: 'bulto de 10 kg', pl: 'bultos de 10 kg' },
-  paca25: { w: 12.5, p: 22000, label: 'Paca de 5 bolsas de 2,5 kg', detail: '5 bolsas de 2,5 kg', s: 'paca de 5 bolsas de 2,5 kg', pl: 'pacas de 5 bolsas de 2,5 kg' },
-  paca10: { w: 10, p: 22000, label: 'Paca de 10 bolsas de 1 kg', detail: '10 bolsas de 1 kg', s: 'paca de 10 bolsas de 1 kg', pl: 'pacas de 10 bolsas de 1 kg' },
-  block15: { w: 15, p: 15000, label: 'Bloque cuarto de 15 kg', detail: 'Presentación individual', s: 'bloque cuarto de 15 kg', pl: 'bloques cuarto de 15 kg' },
-  bulk30: { w: 30, p: 45000, label: 'Bulto de 30 kg', detail: 'Presentación individual', s: 'bulto de 30 kg', pl: 'bultos de 30 kg' },
-  block30: { w: 30, p: 28000, label: 'Bloque medio de 30 kg', detail: 'Presentación individual', s: 'bloque medio de 30 kg', pl: 'bloques medios de 30 kg' },
-  block60: { w: 60, p: 50000, label: 'Bloque completo de 60 kg', detail: 'Presentación individual', s: 'bloque completo de 60 kg', pl: 'bloques completos de 60 kg' }
-};
-const BANDS = [[1, 'bag1'], [2.5, 'bag25'], [4, 'bag4'], [10, 'bulk10'], [12.5, 'paca25'], [15, 'block15'], [30, 'block30'], [60, 'block60']];
-const CATEGORIES = {
-  auto: ['block60', 'bulk30', 'block30', 'block15', 'paca25', 'bulk10', 'paca10', 'bag4', 'bag25', 'bag1'],
-  bags: ['paca25', 'paca10', 'bag4', 'bag25', 'bag1'],
-  bultos: ['bulk30', 'bulk10'],
-  bloques: ['block60', 'block30', 'block15']
-};
-const CATEGORY_TABS = [['auto', '✦ Automático'], ['bags', 'Bolsas'], ['bultos', 'Bultos'], ['bloques', 'Bloques']];
 
-function packGreedy(totalKg, keys, overrides) {
-  let remaining = totalKg;
-  const lines = keys.map((key, i) => {
-    const f = FORMATS[key];
-    let qty;
-    if (overrides && key in overrides) {
-      qty = overrides[key];
-    } else if (i === keys.length - 1) {
-      qty = remaining > 0 ? Math.ceil(remaining / f.w) : 0;
-    } else {
-      qty = Math.floor(remaining / f.w);
-    }
-    remaining -= qty * f.w;
-    return { key, label: f.label, price: f.p, w: f.w, qty };
-  });
-  return lines.filter((l) => l.qty > 0 || (overrides && l.key in overrides));
-}
-const SETTING = [
-  ['event', '🎉 Evento', 0.5], ['birthday', '🎂 Cumpleaños', 0.42], ['wedding', '💍 Matrimonio', 0.55],
-  ['hotel', '🏨 Hotel', 0.4], ['restaurant', '🍽 Restaurante', 0.38], ['bar', '🍸 Bar', 0.52],
-  ['club', '🎧 Discoteca', 0.58], ['company', '🏢 Empresa', 0.4], ['cafe', '☕ Cafetería', 0.3],
-  ['camping', '⛺ Camping', 0.34], ['fishing', '🐟 Pesca', 0.6], ['other', '✦ Otro', 0.36]
-];
-const BEVERAGE = [['sodas', '🥤 Gaseosas', 0.9], ['beer', '🍺 Cervezas', 1.1], ['spirits', '🥃 Licor', 1.15], ['cocktails', '🍸 Cócteles', 1.2], ['mixed', '✦ Mixto', 1]];
-const LOCATION = [['interior', '🏠 Interior', 0], ['exterior', '⛅ Exterior', 0.1], ['sun', '☀️ Al sol', 0.2]];
-const YESNO = [['yes', 'Sí', 1], ['no', 'No', 0]];
-const USE_CASES = ['Cafeterías', 'Hospitales', 'Pesqueras', 'Camping', 'Empresas', 'Hoteles', 'Restaurantes', 'Bares', 'Discotecas'];
-const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
-const kg = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',') + ' kg';
-
-class Component extends DCLogic {
-  state = { people: 50, hours: 5, setting: 'event', beverages: 'mixed', location: 'exterior', bottles: 'yes', glasses: 'yes', pkgCategory: 'auto', pkgOverrides: {}, cartAdded: false, linkCopied: false };
-
-  setCategory(cat) { this.setState({ pkgCategory: cat, pkgOverrides: {} }); }
-  setLineQty(key, qty) {
-    this.setState((s) => ({ pkgOverrides: Object.assign({}, s.pkgOverrides, { [key]: Math.max(0, qty) }) }));
-  }
-  addToCart() { this.setState({ cartAdded: true }); clearTimeout(this._cartT); this._cartT = setTimeout(() => this.setState({ cartAdded: false }), 1800); }
-  copyLink() {
-    navigator.clipboard && navigator.clipboard.writeText(location.href).catch(() => {});
-    this.setState({ linkCopied: true }); clearTimeout(this._linkT); this._linkT = setTimeout(() => this.setState({ linkCopied: false }), 1800);
-  }
-
-  group(list, key) {
-    return list.map(([value, label]) => ({
-      value, label,
-      selected: this.state[key] === value,
-      select: () => this.setState({ [key]: value })
-    }));
-  }
-
-  renderVals() {
-    const { people, hours, setting, beverages, location, bottles, glasses } = this.state;
-    const rate = SETTING.find((s) => s[0] === setting)[2];
-    const bev = BEVERAGE.find((b) => b[0] === beverages)[2];
-    const climateRate = LOCATION.find((l) => l[0] === location)[2];
-    const hoursFactor = 1 + Math.max(0, hours - 4) * 0.12;
-    const service = people * rate * bev * hoursFactor;
-    const bottlesKg = bottles === 'yes' ? people * 0.18 : 0;
-    const glassesKg = glasses === 'yes' ? people * 0.22 : 0;
-    const base = service + bottlesKg + glassesKg;
-    const climate = base * climateRate;
-    const safety = (base + climate) * 0.15;
-    const totalKg = Math.max(1, Math.ceil((base + climate + safety) / 2.5) * 2.5);
-    const { pkgCategory, pkgOverrides, cartAdded, linkCopied } = this.state;
-    const pkgLines = packGreedy(totalKg, CATEGORIES[pkgCategory], pkgOverrides);
-    const coveredKg = pkgLines.reduce((sum, l) => sum + l.qty * l.w, 0);
-    const totalPrice = pkgLines.reduce((sum, l) => sum + l.qty * l.price, 0);
-    const mostExpensive = Math.ceil(totalKg / FORMATS.bag1.w) * FORMATS.bag1.p;
-    const savings = mostExpensive - totalPrice;
-    const settingLabel = SETTING.find((s) => s[0] === setting)[1].replace(/^\S+\s/, '');
-    const waMessage = [
-      'Hola Monacua Ice 👋 Quiero pedir hielo:',
-      '',
-      '*Para:* ' + settingLabel,
-      '*Cantidad recomendada:* ' + kg(totalKg),
-      '',
-      '*Paquete:*',
-      pkgLines.map((l) => '• ' + l.qty + ' × ' + l.label + ' — ' + cop.format(l.qty * l.price)).join('\n'),
-      '',
-      '*Total productos:* ' + cop.format(totalPrice),
-      '¿Me confirman envío y disponibilidad?'
-    ].join('\n');
-
-    return {
-      figureHeight: 'clamp(410px,42vw,560px)',
-      people,
-      hours,
-      peopleLabel: people + ' pers.',
-      hoursLabel: hours + ' h',
-      setPeople: (v) => this.setState({ people: Math.min(500, Math.max(1, v)) }),
-      setHours: (v) => this.setState({ hours: Math.min(12, Math.max(1, v)) }),
-      settings: this.group(SETTING, 'setting'),
-      beverages: this.group(BEVERAGE, 'beverages'),
-      locations: this.group(LOCATION, 'location'),
-      bottleOptions: this.group(YESNO, 'bottles'),
-      glassOptions: this.group(YESNO, 'glasses'),
-      totalKg: kg(totalKg).replace(' kg', ''),
-      breakdown: [
-        { label: 'Servir bebidas', value: kg(service) },
-        { label: 'Enfriar botellas', value: kg(bottlesKg) },
-        { label: 'Hielo para vasos', value: kg(glassesKg) },
-        { label: 'Clima', value: kg(climate) },
-        { label: 'Margen de seguridad', value: kg(safety) }
-      ],
-      pkgCategoryTabs: CATEGORY_TABS.map(([value, label]) => ({ value, label, selected: pkgCategory === value, select: () => this.setCategory(value) })),
-      pkgLines: pkgLines.map((l) => ({
-        key: l.key, label: l.label, priceFmt: cop.format(l.price), qty: l.qty,
-        dec: () => this.setLineQty(l.key, l.qty - 1), inc: () => this.setLineQty(l.key, l.qty + 1)
-      })),
-      pkgCoverageNote: kg(coveredKg) + ' cubiertos de ' + kg(totalKg) + ' recomendados' + (coveredKg > totalKg + 0.01 ? ' · el excedente da margen extra' : ''),
-      pkgTotalPrice: cop.format(totalPrice),
-      pkgSavings: savings > 0 ? 'Ahorras ' + cop.format(savings) + ' vs. la opción más cara' : null,
-      cartLabel: cartAdded ? 'Agregado ✓' : 'Agregar al carrito',
-      linkLabel: linkCopied ? 'Enlace copiado' : 'Copiar enlace de esta configuración',
-      addToCart: () => this.addToCart(),
-      copyLink: () => this.copyLink(),
-      whatsappUrl: 'https://wa.me/573102682677?text=' + encodeURIComponent('Hola, quiero cotizar hielo'),
-      whatsappBusinessUrl: 'https://wa.me/573102682677?text=' + encodeURIComponent('Hola, quiero solicitar atención empresarial'),
-      waButtonProps: {
-        style: {
-          background: '#25D366',
-          border: '2px solid var(--brand-primary)',
-          color: 'var(--white)',
-          fontWeight: 800,
-          boxShadow: '0 12px 24px rgba(37,211,102,0.24)'
-        }
-      },
-      whatsappMessage: waMessage,
-      useCases: USE_CASES,
-      useCasesLoop: USE_CASES.concat(USE_CASES),
-      catalogRows: [
-        ['Bolsa', 'Presentación individual', '1 kg', '$2.500'],
-        ['Bolsa', 'Presentación individual', '2,5 kg', '$5.000'],
-        ['Bolsa', 'Presentación individual', '4 kg', '$7.000'],
-        ['Paca', '10 bolsas de 1 kg', '10 kg', '$22.000'],
-        ['Paca', '5 bolsas de 2,5 kg', '12,5 kg', '$22.000'],
-        ['Bulto', 'Presentación individual', '10 kg', '$18.000'],
-        ['Bulto', 'Presentación individual', '30 kg', '$45.000'],
-        ['Bloque cuarto', 'Presentación individual', '15 kg', '$15.000'],
-        ['Bloque medio', 'Presentación individual', '30 kg', '$28.000'],
-        ['Bloque completo', 'Presentación individual', '60 kg', '$50.000']
-      ]
-    };
-  }
-}
-</script>
+<script src="js/app.js"></script>
 </body>
 </html>
