@@ -162,28 +162,31 @@
         <p>Confirma disponibilidad, transporte y valor final según la ubicación y las condiciones del pedido.</p>
       </div>
 
+      <!-- En pantallas de teléfono la tabla se reorganiza en fichas (ver components.css).
+           Los role="…" explícitos conservan la semántica de tabla cuando el CSS
+           cambia el display de sus elementos. -->
       <div class="catalog-table-wrap">
-        <table class="catalog-table">
+        <table class="catalog-table" role="table">
           <caption class="sr-only">Formatos de hielo y precios de referencia</caption>
-          <thead>
-            <tr>
-              <th scope="col">Formato</th>
-              <th scope="col">Presentación</th>
-              <th scope="col">Peso</th>
-              <th scope="col">Valor de referencia</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Formato</th>
+              <th role="columnheader" scope="col">Presentación</th>
+              <th role="columnheader" scope="col">Peso</th>
+              <th role="columnheader" scope="col">Valor de referencia</th>
             </tr>
           </thead>
-          <tbody>
-            <tr><th scope="row">Bolsa</th><td>Presentación individual</td><td>1 kg</td><td>$2.500</td></tr>
-            <tr><th scope="row">Bolsa</th><td>Presentación individual</td><td>2,5 kg</td><td>$5.000</td></tr>
-            <tr><th scope="row">Bolsa</th><td>Presentación individual</td><td>4 kg</td><td>$7.000</td></tr>
-            <tr><th scope="row">Paca</th><td>10 bolsas de 1 kg</td><td>10 kg</td><td>$22.000</td></tr>
-            <tr><th scope="row">Paca</th><td>5 bolsas de 2,5 kg</td><td>12,5 kg</td><td>$22.000</td></tr>
-            <tr><th scope="row">Bulto</th><td>Presentación individual</td><td>10 kg</td><td>$18.000</td></tr>
-            <tr><th scope="row">Bulto</th><td>Presentación individual</td><td>30 kg</td><td>$45.000</td></tr>
-            <tr><th scope="row">Bloque cuarto</th><td>Presentación individual</td><td>15 kg</td><td>$15.000</td></tr>
-            <tr><th scope="row">Bloque medio</th><td>Presentación individual</td><td>30 kg</td><td>$28.000</td></tr>
-            <tr><th scope="row">Bloque completo</th><td>Presentación individual</td><td>60 kg</td><td>$50.000</td></tr>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">Bolsa</th><td role="cell">Presentación individual</td><td role="cell">1 kg</td><td role="cell">$2.500</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Bolsa</th><td role="cell">Presentación individual</td><td role="cell">2,5 kg</td><td role="cell">$5.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Bolsa</th><td role="cell">Presentación individual</td><td role="cell">4 kg</td><td role="cell">$7.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Paca</th><td role="cell">10 bolsas de 1 kg</td><td role="cell">10 kg</td><td role="cell">$22.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Paca</th><td role="cell">5 bolsas de 2,5 kg</td><td role="cell">12,5 kg</td><td role="cell">$22.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Bulto</th><td role="cell">Presentación individual</td><td role="cell">10 kg</td><td role="cell">$18.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Bulto</th><td role="cell">Presentación individual</td><td role="cell">30 kg</td><td role="cell">$45.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Bloque cuarto</th><td role="cell">Presentación individual</td><td role="cell">15 kg</td><td role="cell">$15.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Bloque medio</th><td role="cell">Presentación individual</td><td role="cell">30 kg</td><td role="cell">$28.000</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Bloque completo</th><td role="cell">Presentación individual</td><td role="cell">60 kg</td><td role="cell">$50.000</td></tr>
           </tbody>
         </table>
       </div>

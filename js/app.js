@@ -260,6 +260,17 @@
   }
 
   /* ---------------------------------------------------------------------
+   * Tarjetas de producto en pantallas táctiles
+   * El giro de la tarjeta se resuelve en CSS con :hover, que en un teléfono
+   * no existe: ahí la tarjeta gira al tocarla.
+   * ------------------------------------------------------------------- */
+  if (window.matchMedia('(hover: none)').matches) {
+    document.querySelectorAll('.product-card').forEach((card) => {
+      card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+    });
+  }
+
+  /* ---------------------------------------------------------------------
    * Estado inicial
    * ------------------------------------------------------------------- */
   updateRangeFill(peopleInput);

@@ -9,6 +9,12 @@
   margin-inline: auto;
 }
 
+/* Los enlaces del menú saltan a un ancla: se reserva el alto del header fijo
+   para que el título de la sección no quede tapado. */
+[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
+}
+
 main {
   position: relative;
   width: 100%;
@@ -481,8 +487,40 @@ main {
   text-decoration: none;
 }
 
-/* — Responsive — */
-@media (max-width: 900px) {
+/* ==========================================================================
+   Responsive
+   Tres cortes:
+   1024px — portátiles y tablets en horizontal: se aprieta el ritmo vertical.
+    860px — tablet vertical y móvil grande: las grillas pasan a una columna
+            y el hero deja de ser una superposición para volverse una columna
+            (texto → bolsa → botón).
+    560px — teléfono: tipografías y espaciados de teléfono, header compacto.
+   ========================================================================== */
+
+/* — Portátiles y tablets en horizontal — */
+@media (max-width: 1024px) {
+  :root {
+    --section-space: var(--section-space-sm);
+  }
+
+  .hero__copy {
+    top: 80px;
+    width: min(56vw, 560px);
+  }
+
+  .hero__bags {
+    height: min(80%, 480px);
+  }
+
+  /* La bolsa de 1 kg está posicionada en píxeles fijos para la composición
+     de escritorio; por debajo de este ancho estorba más de lo que aporta. */
+  .hero__bag-side {
+    display: none;
+  }
+}
+
+/* — Tablet vertical y móvil grande — */
+@media (max-width: 860px) {
   .products__grid,
   .calculator__grid,
   .companies,
@@ -506,15 +544,139 @@ main {
   .site-header .btn {
     display: none;
   }
+
+  /* Hero apilado: el texto deja de competir con la fotografía del producto */
+  .hero__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    padding: 44px calc(var(--gutter) / 2) 40px;
+  }
+
+  .hero__scrim {
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(2, 13, 29, 0.62) 0%,
+      rgba(2, 13, 29, 0.28) 38%,
+      rgba(2, 13, 29, 0.2) 62%,
+      rgba(2, 13, 29, 0.62) 100%
+    );
+  }
+
+  .hero__copy {
+    position: static;
+    width: 100%;
+  }
+
+  .hero__bags {
+    position: static;
+    order: 2;
+    align-self: center;
+    height: min(48vh, 360px);
+    margin-top: 28px;
+  }
+
+  .hero__bag-front {
+    margin-inline: auto;
+  }
+
+  .hero__cta {
+    position: static;
+    order: 3;
+    margin-top: 28px;
+  }
 }
 
-@media (max-width: 620px) {
+/* — Teléfono — */
+@media (max-width: 560px) {
+  :root {
+    --gutter: var(--gutter-sm);
+    --section-space: 62px;
+    --text-hero: clamp(30px, 8.2vw, 40px);
+    --text-h2: clamp(27px, 7.2vw, 36px);
+    --text-h3-lg: clamp(23px, 6vw, 30px);
+    --text-h3: clamp(21px, 5.4vw, 26px);
+  }
+
   .highlights {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
 
   .companies__list {
     grid-template-columns: 1fr;
+  }
+
+  .section-intro {
+    margin-bottom: 34px;
+  }
+
+  /* Header compacto: el menú pasa a una fila deslizable en vez de dos filas */
+  .site-header .container {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: 10px;
+  }
+
+  .site-header__logo img {
+    width: 112px;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-left: 0;
+    gap: 2px;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav a {
+    flex: none;
+    padding: 8px 10px;
+    font-size: var(--text-micro);
+  }
+
+  .hero__stage {
+    padding-block: 34px 32px;
+  }
+
+  .hero__wordmark {
+    width: min(58vw, 196px);
+    margin-bottom: 12px;
+  }
+
+  .hero__bags {
+    height: min(40vh, 290px);
+  }
+
+  .catalog {
+    margin-top: 56px;
+  }
+
+  .catalog__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .catalog__header p {
+    max-width: none;
+  }
+
+  .cta-banner__actions {
+    width: 100%;
+  }
+
+  .cta-banner__actions .btn {
+    flex: 1 1 160px;
   }
 
   .site-footer {
@@ -524,26 +686,5 @@ main {
 
   .footer-nav {
     justify-content: flex-start;
-  }
-
-  .site-header .container {
-    flex-wrap: wrap;
-    padding-block: 12px;
-  }
-
-  .site-nav {
-    order: 3;
-    width: 100%;
-    flex-wrap: wrap;
-    margin-left: 0;
-    gap: 4px;
-  }
-
-  .hero__copy {
-    width: min(78vw, 420px);
-  }
-
-  .hero__bag-side {
-    display: none;
   }
 }
