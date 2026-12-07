@@ -3,420 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monacua Ice · Hielos Claritas</title>
-<meta name="description" content="Suministro de hielo para hogares, eventos, comercios y empresas. Calcula cuánto hielo necesitas y cotiza por WhatsApp.">
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/animations.css">
+<title>Monacua Global Company</title>
+<meta name="description" content="Integramos actividades comerciales, agrícolas, creativas y tecnológicas. Operamos negocios reales en hielo, café y entretenimiento, y aplicamos tecnología e inteligencia artificial en su día a día.">
+<meta name="theme-color" content="#0A0A1C">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Monacua Global Company">
+<meta property="og:title" content="Monacua Global Company">
+<meta property="og:description" content="Desarrollamos empresas. Conectamos conocimiento, tecnología y oportunidades.">
+<meta property="og:url" content="https://monacua.info/">
+<meta property="og:image" content="https://monacua.info/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio.css">
 </head>
 <body>
+<div class="bar" id="bar"></div>
+<header id="hd"><div class="w nav">
+  <a class="brand" href="#inicio"><img src="img/logo-monacua.png" alt="Monacua"><span>GLOBAL COMPANY</span></a>
+  <button class="mb" id="mb" aria-expanded="false">Menú</button>
+  <nav><ul id="nl">
+    <li><a href="#grupo">El grupo</a></li><li><a href="#marcas">Marcas</a></li><li><a href="#planta">Planta</a></li><li><a href="#origen">Fincas y origen</a></li><li><a href="#operacion">Cómo operamos</a></li><li><a href="#tecnologia">Tecnología e IA</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li>
+  </ul></nav>
+</div></header>
 
-<header class="site-header">
-  <div class="container">
-    <a href="#inicio" class="site-header__logo">
-      <img src="assets/monacua-wordmark.png" alt="Monacua">
-    </a>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="#productos">Presentaciones</a>
-      <a href="#calculadora">Calcula tu pedido</a>
-      <a href="#empresas">Para empresas</a>
-      <a href="#preguntas">Preguntas frecuentes</a>
-    </nav>
-    <a class="btn btn--dark btn--sm" href="https://wa.me/573102682677?text=Hola%2C%20quiero%20cotizar%20hielo" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-  </div>
-</header>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
 
 <main>
+<section id="inicio" data-ch="Inicio">
+  <div class="glow"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <canvas id="orb" aria-hidden="true"></canvas>
+  <div class="w hero">
+    <p class="chap" data-r><i></i>Monacua Global Company S.A.S.</p>
+    <h1 class="split">Desarrollamos empresas. Conectamos conocimiento, tecnología y oportunidades.</h1>
+    <p class="lead" data-r style="--d:.5s">Integramos actividades comerciales, agrícolas, creativas y tecnológicas. Operamos negocios reales en hielo, café y entretenimiento, y aplicamos tecnología e inteligencia artificial en su día a día.</p>
+    <div class="cta" data-r style="--d:.7s"><a class="btn p mg" href="#grupo">Conocer el grupo <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a><a class="btn mg" href="#contacto">Contacto</a></div>
+  </div>
+  <div class="scue" aria-hidden="true"></div>
+  <div class="mq"><div id="mq"></div></div>
+</section>
 
-  <section id="inicio" class="hero">
-    <div class="hero__stage">
-      <img class="hero__bg" src="assets/hero-monacua-fondo-v2.png" alt="" aria-hidden="true">
-      <div class="hero__scrim" aria-hidden="true"></div>
+<section id="grupo" data-ch="Grupo"><div class="w">
+  <p class="chap" data-r><i></i>El grupo</p>
+  <h2 class="split">Un grupo que aprende operando</h2>
+  <p class="lead" data-r style="max-width:820px">Somos un equipo empresarial que opera sus propias empresas. Las llevamos con la misma administración, los mismos procesos y la misma forma de trabajar: operar con disciplina, aprender del cliente y usar la tecnología donde aporta valor.</p>
+  <p class="verb" data-r aria-live="off">Como equipo, <span id="vb"></span></p>
+  <div class="dos" id="dos"></div>
+</div>
+<div class="how" id="how"><div class="hs">
+  <div class="horb" id="horb"></div>
+  <div class="w"><p class="chap"><i></i>Cómo trabajamos</p></div>
+  <div class="trk" id="trk"></div>
+  <div class="w">
+    <p class="hcnt" id="hcnt"></p>
+    <p class="hdesc" id="hdesc"></p>
+    <div class="hbar"><i id="hbi"></i><span id="hdots"></span></div>
+    <p class="sm" style="margin-top:22px">Este es nuestro método de trabajo. Cada caso publicado indica en qué etapa está.</p>
+  </div>
+</div></div>
+</section>
 
-      <div class="hero__bags" aria-hidden="true">
-        <img class="hero__bag-front" src="assets/hero-bolsa-claritas-30kg.png" alt="">
-      </div>
-      <img class="hero__bag-side" src="assets/hero-bolsa-monacua-1kg.png" alt="" aria-hidden="true">
+<section id="marcas" data-ch="Marcas"><div class="w">
+  <p class="chap" data-r><i></i>Marcas</p>
+  <h2 class="split">Cuatro marcas, un mismo grupo</h2>
+  <p class="lead" data-r>Cada marca tiene su identidad y su mercado. Lo que las une es una forma de trabajar: operar con disciplina, aprender del cliente y usar la tecnología donde aporta valor.</p>
+  <div class="brands" id="brands"></div>
+</div></section>
 
-      <div class="hero__copy">
-        <img class="hero__wordmark" src="assets/monacua-wordmark.png" alt="Monacua">
-        <h1 class="hero__title">
-          <span>Dinos cuántas</span>
-          <span>personas.</span>
-          <span>Nosotros ponemos el</span>
-          <span class="is-accent">hielo.</span>
-        </h1>
-      </div>
-
-      <a href="#calculadora" class="hero__cta">Calcula tu pedido</a>
-    </div>
-  </section>
-
-  <div class="container highlights">
-    <div class="highlights__item">
-      <strong>Abastecimiento</strong>
-      <span>Formatos para pedidos pequeños, eventos y operaciones recurrentes.</span>
-    </div>
-    <div class="highlights__item">
-      <strong>Confianza</strong>
-      <span>Información clara para elegir antes de solicitar tu pedido.</span>
-    </div>
-    <div class="highlights__item">
-      <strong>Facilidad</strong>
-      <span>Calcula una cantidad inicial en pocos pasos.</span>
-    </div>
-    <div class="highlights__item">
-      <strong>Cumplimiento</strong>
-      <span>Coordina disponibilidad, transporte y entrega directamente.</span>
+<section id="planta" data-ch="Agua"><div class="w">
+  <p class="chap" data-r><i></i>Capítulo agua · Planta de agua y hielo</p>
+  <h2 class="split">Lo que operamos hoy y hacia dónde vamos</h2>
+  <p class="lead" data-r>Nuestra planta de agua y hielo en Circasia, Quindío, es uno de los negocios principales del grupo y una de nuestras apuestas más importantes para los próximos años.</p>
+  <div class="scn">
+    <div class="stk"><svg viewBox="0 0 520 480" aria-hidden="true">
+      <defs><linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF8FF"/><stop offset="1" stop-color="#7FB9D6"/></linearGradient>
+      <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFFF"/><stop offset="1" stop-color="#6868AC"/></linearGradient>
+      <radialGradient id="gg"><stop offset="0" stop-color="#6868AC" stop-opacity=".55"/><stop offset="1" stop-color="#6868AC" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="260" cy="240" r="220" fill="url(#gg)"/>
+      <g class="stg on" data-s="0">
+        <ellipse cx="260" cy="360" rx="150" ry="26" fill="none" stroke="#3B5B7A"/>
+        <ellipse class="rip" cx="260" cy="360" rx="90" ry="16"/><ellipse class="rip" style="animation-delay:.4s" cx="260" cy="360" rx="60" ry="10"/>
+        <path class="drop" d="M260 120 C 300 190 330 230 330 275 A 70 70 0 0 1 190 275 C 190 230 220 190 260 120Z" fill="url(#gw)" opacity=".92"/>
+        <path class="drop" d="M232 250 q 4 -30 22 -52" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+        <text x="260" y="430" text-anchor="middle" fill="#A6A6BF" font-size="15" font-family="Inter">Aljibe propio</text>
+      </g>
+      <g class="stg" data-s="1">
+        <g transform="translate(260 230)">
+          <path d="M0 -120 L110 -60 L0 0 L-110 -60Z" fill="#EAF8FF" opacity=".95"/>
+          <path d="M-110 -60 L0 0 L0 130 L-110 70Z" fill="url(#gi)" opacity=".9"/>
+          <path d="M110 -60 L0 0 L0 130 L110 70Z" fill="#5E9DBE" opacity=".85"/>
+          <path d="M-70 -55 L-20 -30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <path d="M-90 -20 L-90 40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        </g>
+        <g class="spin"><circle cx="260" cy="240" r="200" fill="none" stroke="#CFEFFF" stroke-opacity=".25" stroke-dasharray="2 12"/></g>
+      </g>
+      <g class="stg" data-s="2">
+        <path d="M60 330 C 160 250 220 360 300 280 S 420 200 460 150" fill="none" stroke="#3B5B7A" stroke-width="2" stroke-dasharray="5 7"/>
+        <g font-family="Inter" font-size="14" fill="#CFEFFF">
+          <circle cx="60" cy="330" r="10" fill="#6868AC"/><text x="60" y="362" text-anchor="middle" fill="#A6A6BF">Planta</text>
+          <circle cx="180" cy="300" r="6" fill="#CFEFFF"/><text x="180" y="280" text-anchor="middle">Restaurantes</text>
+          <circle cx="300" cy="280" r="6" fill="#CFEFFF"/><text x="300" y="315" text-anchor="middle">Hoteles</text>
+          <circle cx="390" cy="210" r="6" fill="#CFEFFF"/><text x="390" y="190" text-anchor="middle">Eventos</text>
+          <circle cx="460" cy="150" r="6" fill="#CFEFFF"/><text x="460" y="130" text-anchor="middle">Comercios</text>
+        </g>
+        <rect class="mv" x="-14" y="-9" width="28" height="18" rx="4" fill="#CFEFFF"/>
+      </g>
+      <g class="stg" data-s="3">
+        <g class="spin"><g stroke="#F2B84B" stroke-width="3" stroke-linecap="round"><path d="M260 80v30M260 370v30M100 240h30M390 240h30M147 127l21 21M352 332l21 21M147 353l21-21M352 148l21-21"/></g></g>
+        <circle cx="260" cy="240" r="96" fill="none" stroke="#F2B84B" stroke-opacity=".5"/>
+        <g font-family="Lexend" font-size="15" fill="#EDEDF8" text-anchor="middle"><text x="260" y="210">Energía solar</text><text x="260" y="245">Capacidad</text><text x="260" y="280">Logística</text></g>
+      </g>
+    </svg></div>
+    <div>
+      <div class="stp on" data-s="0"><p class="k">Aljibe propio</p><p class="sm">Fuente de agua dentro del predio donde opera la planta.</p><p>Contar con una fuente de agua propia nos da estabilidad en el suministro, algo especialmente valioso en las temporadas de calor, cuando crece la demanda de hielo.</p></div>
+      <div class="stp" data-s="1"><p class="k"><span data-count="20">0</span><small>toneladas diarias</small></p><p class="sm">Capacidad instalada de producción de hielo.</p><p>Producimos hielo tubular y en bloque en nuestra planta de Circasia, Quindío.</p></div>
+      <div class="stp" data-s="2"><p class="k">Distribución propia</p><p>Hielo para restaurantes, hoteles, eventos y comercios de la región.</p></div>
+      <div class="stp" data-s="3"><div class="plan">
+        <h3>Plan de modernización <span class="st s-de">En desarrollo</span></h3>
+        <ol><li><i>☀</i><span><b>Energía solar</b> para reducir el costo de energía de la planta.</span></li><li><i>❄</i><span><b>Modernización de la capacidad</b> de producción de hielo.</span></li><li><i>➜</i><span><b>Logística</b> para llegar a más clientes en la región.</span></li></ol>
+        <p>El objetivo es ser más competitivos en precio y ampliar nuestra cobertura.</p>
+        <p>Para llevar a cabo este plan, estamos gestionando la vinculación de un socio para hasta el 40 % de la unidad de agua y hielo. Si te interesa conocer el proyecto, escríbenos a <a href="mailto:gerencia@monacua.co">gerencia@monacua.co</a>.</p>
+        <p class="disc">Esta información es de carácter informativo y no constituye una oferta pública de valores. Cualquier conversación sobre el proyecto se realiza de forma privada.</p>
+      </div></div>
     </div>
   </div>
+</div></section>
 
-  <section id="productos" class="container products">
-    <div class="section-intro">
-      <p class="eyebrow">Presentaciones</p>
-      <h2 class="section-intro__title">Una presentación para cada necesidad.</h2>
-      <p class="section-intro__description">Desde pedidos pequeños hasta abastecimiento comercial, encuentra el formato que mejor se adapta a tu consumo.</p>
-    </div>
-
-    <div class="products__grid">
-
-      <article class="product-card">
-        <figure class="product-card__figure">
-          <div class="product-card__flipper">
-            <div class="product-card__face">
-              <img src="assets/producto-1kg.png" alt="Bolsa de hielo de 1 kg" loading="lazy" decoding="async" style="--w:78%;--offset-y:10px">
-            </div>
-            <div class="product-card__face product-card__face--back">
-              <img src="assets/hero-bolsa-monacua-1kg.png" alt="Bolsa Monacua de hielo de 1 kg" loading="lazy" decoding="async" style="--w:76%;--offset-y:10px">
-            </div>
-          </div>
-        </figure>
-        <div class="product-card__body">
-          <p class="product-card__label">Bolsa de 1 kg</p>
-          <h3 class="product-card__title">Práctica para momentos cotidianos.</h3>
-          <p class="product-card__description">Una presentación cómoda para consumo personal, reuniones pequeñas o para complementar el hielo que ya tienes.</p>
-          <p class="product-card__ideal-for"><strong>Ideal para:</strong> Hogares, paseos y reuniones pequeñas.</p>
-          <p class="product-card__price">
-            <span class="product-card__price-label">Precio de referencia</span>
-            <strong class="product-card__price-value">$2.500</strong>
-          </p>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <figure class="product-card__figure">
-          <div class="product-card__flipper">
-            <div class="product-card__face product-card__face--center">
-              <img src="assets/producto-2-5kg.png" alt="Bolsa de hielo de 2,5 kg" loading="lazy" decoding="async" style="--w:88%">
-            </div>
-            <div class="product-card__face product-card__face--center product-card__face--back">
-              <img src="assets/producto-2-5kg-reverso.png" alt="Reverso de la bolsa Monacua de hielo de 2,5 kg" loading="lazy" decoding="async" style="--w:86%">
-            </div>
-          </div>
-        </figure>
-        <div class="product-card__body">
-          <p class="product-card__label">Bolsa de 2,5 kg</p>
-          <h3 class="product-card__title">El equilibrio entre comodidad y cantidad.</h3>
-          <p class="product-card__description">Fácil de almacenar, manipular y distribuir. Ideal cuando necesitas una cantidad moderada sin ocupar demasiado espacio.</p>
-          <p class="product-card__ideal-for"><strong>Ideal para:</strong> Hogares, cafeterías, reuniones y pequeños negocios.</p>
-          <p class="product-card__price">
-            <span class="product-card__price-label">Precio de referencia</span>
-            <strong class="product-card__price-value">$5.000</strong>
-          </p>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <figure class="product-card__figure">
-          <div class="product-card__flipper">
-            <div class="product-card__face product-card__face--center">
-              <img src="assets/producto-4kg.png" alt="Bolsa de hielo de 4 kg" loading="lazy" decoding="async" style="--w:100%">
-            </div>
-            <div class="product-card__face product-card__face--center product-card__face--back">
-              <img src="assets/producto-4kg-reverso-v4.png" alt="Reverso de la bolsa Monacua de hielo de 4 kg" loading="lazy" decoding="async" style="--w:98%">
-            </div>
-          </div>
-        </figure>
-        <div class="product-card__body">
-          <p class="product-card__label">Bolsa de 4 kg</p>
-          <h3 class="product-card__title">Más hielo para compartir.</h3>
-          <p class="product-card__description">Una presentación de mayor capacidad para celebraciones, establecimientos y actividades que requieren más disponibilidad.</p>
-          <p class="product-card__ideal-for"><strong>Ideal para:</strong> Fiestas, restaurantes, bares, cafeterías y comercios.</p>
-          <p class="product-card__price">
-            <span class="product-card__price-label">Precio de referencia</span>
-            <strong class="product-card__price-value">$7.000</strong>
-          </p>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="catalog">
-      <div class="catalog__header">
-        <div>
-          <p class="eyebrow">Catálogo</p>
-          <h3>Formatos y valores de referencia.</h3>
-        </div>
-        <p>Confirma disponibilidad, transporte y valor final según la ubicación y las condiciones del pedido.</p>
-      </div>
-
-      <!-- En pantallas de teléfono la tabla se reorganiza en fichas (ver components.css).
-           Los role="…" explícitos conservan la semántica de tabla cuando el CSS
-           cambia el display de sus elementos. -->
-      <div class="catalog-table-wrap">
-        <table class="catalog-table" role="table">
-          <caption class="sr-only">Formatos de hielo y precios de referencia</caption>
-          <thead role="rowgroup">
-            <tr role="row">
-              <th role="columnheader" scope="col">Formato</th>
-              <th role="columnheader" scope="col">Presentación</th>
-              <th role="columnheader" scope="col">Peso</th>
-              <th role="columnheader" scope="col">Valor de referencia</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">Bolsa</th><td role="cell">Presentación individual</td><td role="cell">1 kg</td><td role="cell">$2.500</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bolsa</th><td role="cell">Presentación individual</td><td role="cell">2,5 kg</td><td role="cell">$5.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bolsa</th><td role="cell">Presentación individual</td><td role="cell">4 kg</td><td role="cell">$7.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Paca</th><td role="cell">10 bolsas de 1 kg</td><td role="cell">10 kg</td><td role="cell">$22.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Paca</th><td role="cell">5 bolsas de 2,5 kg</td><td role="cell">12,5 kg</td><td role="cell">$22.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bulto</th><td role="cell">Presentación individual</td><td role="cell">10 kg</td><td role="cell">$18.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bulto</th><td role="cell">Presentación individual</td><td role="cell">30 kg</td><td role="cell">$45.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bloque cuarto</th><td role="cell">Presentación individual</td><td role="cell">15 kg</td><td role="cell">$15.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bloque medio</th><td role="cell">Presentación individual</td><td role="cell">30 kg</td><td role="cell">$28.000</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bloque completo</th><td role="cell">Presentación individual</td><td role="cell">60 kg</td><td role="cell">$50.000</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="calculadora" class="calculator">
-    <div class="container">
-      <div class="section-intro">
-        <p class="eyebrow">Calcula tu pedido</p>
-        <h2 class="section-intro__title">Calcula cuánto hielo puedes necesitar.</h2>
-        <p class="section-intro__description">Cuéntanos para qué lo necesitas, cuántas personas asistirán y qué tipo de bebidas vas a manejar.</p>
-      </div>
-
-      <div class="calculator__grid">
-        <form class="calculator__form" id="calculator-form">
-
-          <fieldset class="field-group">
-            <legend>¿Para qué necesitas hielo?</legend>
-            <div class="chip-group" data-chip-group="setting">
-              <button type="button" class="chip" data-value="event" aria-pressed="true">🎉 Evento</button>
-              <button type="button" class="chip" data-value="birthday" aria-pressed="false">🎂 Cumpleaños</button>
-              <button type="button" class="chip" data-value="wedding" aria-pressed="false">💍 Matrimonio</button>
-              <button type="button" class="chip" data-value="hotel" aria-pressed="false">🏨 Hotel</button>
-              <button type="button" class="chip" data-value="restaurant" aria-pressed="false">🍽 Restaurante</button>
-              <button type="button" class="chip" data-value="bar" aria-pressed="false">🍸 Bar</button>
-              <button type="button" class="chip" data-value="club" aria-pressed="false">🎧 Discoteca</button>
-              <button type="button" class="chip" data-value="company" aria-pressed="false">🏢 Empresa</button>
-              <button type="button" class="chip" data-value="cafe" aria-pressed="false">☕ Cafetería</button>
-              <button type="button" class="chip" data-value="camping" aria-pressed="false">⛺ Camping</button>
-              <button type="button" class="chip" data-value="fishing" aria-pressed="false">🐟 Pesca</button>
-              <button type="button" class="chip" data-value="other" aria-pressed="false">✦ Otro</button>
-            </div>
-          </fieldset>
-
-          <div class="field-row">
-            <div class="field-row__header">
-              <label for="cal-personas">¿Cuántas personas?</label>
-              <span class="field-row__value" id="people-label">0 pers.</span>
-            </div>
-            <input type="range" id="cal-personas" class="range-field" min="0" max="500" value="0" aria-label="Cantidad de personas">
-          </div>
-
-          <div class="field-row field-row--tight">
-            <div class="field-row__header">
-              <label for="cal-horas">¿Cuántas horas?</label>
-              <span class="field-row__value" id="hours-label">5 h</span>
-            </div>
-            <input type="range" id="cal-horas" class="range-field" min="1" max="12" value="5" aria-label="Duración en horas">
-          </div>
-
-          <fieldset class="field-group">
-            <legend>¿Qué bebidas habrá?</legend>
-            <div class="chip-group" data-chip-group="beverages">
-              <button type="button" class="chip" data-value="sodas" aria-pressed="false">🥤 Gaseosas</button>
-              <button type="button" class="chip" data-value="beer" aria-pressed="false">🍺 Cervezas</button>
-              <button type="button" class="chip" data-value="spirits" aria-pressed="false">🥃 Licor</button>
-              <button type="button" class="chip" data-value="cocktails" aria-pressed="false">🍸 Cócteles</button>
-              <button type="button" class="chip" data-value="mixed" aria-pressed="true">✦ Mixto</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="field-group">
-            <legend>¿Dónde será?</legend>
-            <div class="chip-group" data-chip-group="location">
-              <button type="button" class="chip" data-value="interior" aria-pressed="false">🏠 Interior</button>
-              <button type="button" class="chip" data-value="exterior" aria-pressed="true">⛅ Exterior</button>
-              <button type="button" class="chip" data-value="sun" aria-pressed="false">☀️ Al sol</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="field-group">
-            <legend>¿Enfriar botellas (neveras)?</legend>
-            <div class="chip-group" data-chip-group="bottles">
-              <button type="button" class="chip" data-value="yes" aria-pressed="true">Sí</button>
-              <button type="button" class="chip" data-value="no" aria-pressed="false">No</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="field-group">
-            <legend>¿Hielo para los vasos?</legend>
-            <div class="chip-group" data-chip-group="glasses">
-              <button type="button" class="chip" data-value="yes" aria-pressed="true">Sí</button>
-              <button type="button" class="chip" data-value="no" aria-pressed="false">No</button>
-            </div>
-          </fieldset>
-
-          <p class="calculator__form-note">La estimación se actualiza a medida que ajustas las opciones.</p>
-        </form>
-
-        <aside class="calculator__aside">
-          <div class="calculator__aside-stack">
-
-            <section class="estimate-card" aria-label="Estimado de hielo">
-              <div class="estimate-card__head">
-                <span>Tu pedido recomendado</span>
-                <span class="estimate-card__mark">HIELO</span>
-              </div>
-              <div class="estimate-card__figure">
-                <span class="estimate-card__kg" id="estimate-kg">0</span>
-                <small class="estimate-card__unit">kg aprox.</small>
-              </div>
-              <p class="estimate-card__summary">Una referencia inicial para organizar tu pedido.</p>
-              <ul class="estimate-card__breakdown">
-                <li><span>Servir bebidas</span><output id="bd-service"></output></li>
-                <li><span>Enfriar botellas</span><output id="bd-bottles"></output></li>
-                <li><span>Hielo para vasos</span><output id="bd-glasses"></output></li>
-                <li><span>Clima</span><output id="bd-climate"></output></li>
-                <li><span>Margen de seguridad</span><output id="bd-safety"></output></li>
-              </ul>
-            </section>
-
-            <div class="package-card">
-              <span class="package-card__ribbon">Tu paquete más económico</span>
-
-              <div class="package-card__tabs chip-group" data-chip-group="pkgCategory">
-                <button type="button" class="chip" data-value="auto" aria-pressed="true">✦ Automático</button>
-                <button type="button" class="chip" data-value="bags" aria-pressed="false">Bolsas</button>
-                <button type="button" class="chip" data-value="bultos" aria-pressed="false">Bultos</button>
-                <button type="button" class="chip" data-value="bloques" aria-pressed="false">Bloques</button>
-              </div>
-
-              <div class="package-card__lines" id="package-lines"></div>
-
-              <p class="package-card__empty" id="package-empty">Indica cuántas personas para ver el paquete sugerido.</p>
-              <p class="package-card__notice" id="package-notice" role="status" hidden>Cambió la cantidad recomendada, así que rehicimos el paquete.</p>
-              <p class="package-card__coverage" id="package-coverage" hidden></p>
-              <button type="button" class="package-card__reset" id="package-reset" hidden>Volver al paquete sugerido</button>
-              <p class="package-card__total" id="package-total" hidden></p>
-              <p class="package-card__unit" id="package-unit" hidden></p>
-              <p class="package-card__savings" id="package-savings" hidden></p>
-              <p class="package-card__delivery-note">Entrega &lt; 24 h · el envío se coordina por WhatsApp según tu zona</p>
-
-              <a class="btn btn--whatsapp-outline btn--wide" id="whatsapp-quote-btn" target="_blank" rel="noopener" href="https://wa.me/573102682677">Solicitar cotización por WhatsApp</a>
-
-              <button type="button" class="package-card__copy-link" id="copy-link-btn">Copiar enlace de esta configuración</button>
-            </div>
-
-          </div>
-
-          <p class="calculator__disclaimer">Esta calculadora ofrece una cantidad aproximada. El consumo puede variar según la temperatura, la duración, el almacenamiento, el tipo de bebidas y la forma de utilización.</p>
-        </aside>
-      </div>
-    </div>
-
-    <div class="marquee">
-      <div class="marquee-track" id="marquee-track">
-        <!-- Generado por js/app.js a partir de USE_CASES (se necesita duplicar la lista
-             para el bucle continuo de la animación). -->
-      </div>
-    </div>
-  </section>
-
-  <section id="empresas" class="container companies">
-    <div class="companies__copy">
-      <p class="eyebrow">Para empresas</p>
-      <h2 class="section-intro__title">Hielo para que tu operación no se detenga.</h2>
-      <p class="section-intro__description">Atendemos negocios que necesitan abastecimiento programado o recurrente. Te ayudamos a definir las presentaciones, cantidades y frecuencia de entrega más convenientes para tu operación.</p>
-      <a class="btn btn--primary" href="https://wa.me/573102682677?text=Hola%2C%20quiero%20solicitar%20atenci%C3%B3n%20empresarial" target="_blank" rel="noopener">Solicitar atención empresarial</a>
-    </div>
-    <ul class="companies__list">
-      <li>Restaurantes y cafeterías</li>
-      <li>Hoteles y alojamientos</li>
-      <li>Bares y discotecas</li>
-      <li>Supermercados y distribuidores</li>
-      <li>Eventos y servicios de catering</li>
-      <li>Pescaderías y conservación de alimentos</li>
-      <li>Empresas e instituciones</li>
-    </ul>
-  </section>
-
-  <section id="preguntas" class="container faq">
+<section id="origen" data-ch="Tierra">
+  <svg class="topo" id="topo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="w" style="position:relative">
+  <p class="chap" data-r style="color:var(--tueste)"><i style="background:var(--tueste)"></i>Capítulo tierra · Fincas y origen</p>
+  <h2 class="split">Nuestro vínculo con el origen</h2>
+  <p class="lead" data-r>Nuestro vínculo con el café se desarrolla en dos fincas administradas por Monacua.</p>
+  <div class="farms">
+    <div class="farm" data-r><span class="st s-ok">En operación</span><h3 style="margin-top:14px">Tres Esquinas</h3><p style="color:#E3D4C6">En Tres Esquinas sembramos café bajo Tueste Tree, para su comercialización y para el programa de adopción de cafetos.</p></div>
+    <div class="farm" data-r style="--d:.15s"><span class="st s-ok">En operación</span><h3 style="margin-top:14px">La Esperanza</h3><p style="color:#E3D4C6">De La Esperanza proviene 1840, el café insignia de Tueste.</p></div>
+  </div>
+  <div class="flow" data-r aria-label="Del campo a la taza"><div>La Esperanza</div><svg viewBox="0 0 80 20"><path d="M0 10h80"/></svg><div>1840</div><svg viewBox="0 0 80 20"><path d="M0 10h80"/></svg><div>Tueste</div><svg viewBox="0 0 80 20"><path d="M0 10h80"/></svg><div>Tu taza</div></div>
+  <div class="tree" id="tree">
+    <svg viewBox="0 0 220 260" aria-hidden="true">
+      <ellipse cx="110" cy="240" rx="80" ry="10" fill="#3A2A1E"/>
+      <path class="stem" d="M110 240 C 110 190 106 150 112 60" stroke="#8B5E3C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="stem" d="M110 180 C 90 170 70 168 52 160 M111 140 C 132 130 150 128 170 120 M111 105 C 94 98 80 92 68 82" stroke="#8B5E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g fill="#5F8F4E">
+        <ellipse class="lf" style="--o:100% 50%;--d:.6s" cx="60" cy="150" rx="18" ry="8" transform="rotate(-20 60 150)"/>
+        <ellipse class="lf" style="--o:0 50%;--d:.8s" cx="160" cy="112" rx="18" ry="8" transform="rotate(-15 160 112)"/>
+        <ellipse class="lf" style="--o:100% 50%;--d:1s" cx="74" cy="78" rx="16" ry="7" transform="rotate(-35 74 78)"/>
+        <ellipse class="lf" style="--o:0 50%;--d:1.2s" cx="132" cy="168" rx="17" ry="7" transform="rotate(20 132 168)"/>
+        <ellipse class="lf" style="--o:50% 100%;--d:1.4s" cx="113" cy="50" rx="9" ry="16"/>
+        <ellipse class="lf" style="--o:100% 50%;--d:1.6s" cx="88" cy="122" rx="15" ry="6" transform="rotate(10 88 122)"/>
+      </g>
+      <g class="be" fill="#C0392B"><circle cx="70" cy="164" r="5"/><circle cx="80" cy="166" r="5"/><circle cx="150" cy="126" r="5"/><circle cx="141" cy="130" r="5"/><circle cx="120" cy="178" r="5"/></g>
+    </svg>
     <div>
-      <p class="eyebrow">Preguntas frecuentes</p>
-      <h2 class="section-intro__title">Lo esencial antes de pedir.</h2>
+      <h3 class="lx" style="font-size:clamp(24px,3vw,34px)">Tueste Tree: adopta un cafeto</h3>
+      <p style="color:#E3D4C6">Tueste Tree permite adoptar un cafeto sembrado en Tres Esquinas, seguir su crecimiento y recibir café de su cosecha. La adopción es una experiencia para conectar con el cultivo y su gente.</p>
+      <a class="btn mg" href="#origen" style="border-color:rgba(217,160,107,.5)">Conocer Tueste Tree</a>
     </div>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary><span class="faq-item__question">¿Cuánto hielo necesito?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
-        <p>Depende del número de personas, la duración de la actividad, el tipo de bebidas, la temperatura y si lo utilizarás para servir o para enfriar. Usa la calculadora para obtener una primera estimación.</p>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-item__question">¿Qué presentación me conviene?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
-        <p>Las bolsas pequeñas son prácticas para consumo inmediato y reuniones. Los formatos de mayor volumen pueden ser más convenientes para eventos, negocios, conservación y pedidos recurrentes.</p>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-item__question">¿La cantidad calculada es definitiva?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
-        <p>No. Es una recomendación inicial. El equipo confirmará contigo la cantidad, disponibilidad, presentación y condiciones de entrega antes de cerrar el pedido.</p>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-item__question">¿Realizan entregas?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
-        <p>Coordinamos la entrega según tu ubicación y el tamaño del pedido. La cobertura, el horario y el valor del transporte se confirman directamente.</p>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-item__question">¿Atienden empresas?</span><span class="faq-item__icon" aria-hidden="true">+</span></summary>
-        <p>Sí. Atendemos restaurantes, hoteles, bares, cafeterías, comercios, eventos y otros negocios que necesitan abastecimiento frecuente.</p>
-      </details>
-    </div>
-  </section>
+  </div>
+</div></section>
 
-  <section id="contacto" class="container cta-banner">
-    <div>
-      <p class="eyebrow">Siguiente paso</p>
-      <h2 class="section-intro__title cta-banner__title">Que el hielo nunca sea lo que te falte.</h2>
-      <p class="section-intro__description">Calcula tu pedido o habla directamente con nuestro equipo para confirmar la presentación, disponibilidad y entrega.</p>
+<section id="operacion" data-ch="Sistema"><div class="w">
+  <p class="chap" data-r><i></i>Cómo operamos</p>
+  <h2 class="split">Una empresa, cuatro marcas, dos fincas</h2>
+  <p class="lead" data-r>Monacua Global Company S.A.S. es la empresa que opera nuestras marcas. Cada una tiene su propio mercado, y todas comparten administración, procesos y forma de trabajar.</p>
+  <div class="sys" id="sys">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="nrow"><div class="n co" id="n-co"><b>Monacua Global Company S.A.S.</b><span>Empresa operadora</span></div></div>
+    <div class="nrow rl"><div class="n lk" id="n-logik" style="--c:var(--logik)"><b>Logik Pro</b><span>Gestión, estrategia de marketing, desarrollo de marca, conceptos visuales, redes sociales e inteligencia artificial para las marcas del grupo</span></div></div>
+    <div class="nrow r4">
+      <div class="n" id="n-tueste" style="--c:var(--tueste)"><b>Tueste</b><span>Café y experiencias</span></div>
+      <div class="n" id="n-monacua" style="--c:var(--peri2)"><b>Monacua</b><span>Hielo y administración de fincas</span></div>
+      <div class="n" id="n-claritas" style="--c:var(--claritas)"><b>Claritas</b><span>Hielo</span></div>
     </div>
-    <div class="cta-banner__actions">
-      <a class="btn btn--light" href="#calculadora">Calcular mi pedido ↗</a>
-      <a class="btn btn--outline-light" href="https://wa.me/573102682677?text=Hola%2C%20quiero%20cotizar%20hielo" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    <div class="nrow r2">
+      <div class="n" id="n-te" style="--c:var(--tueste)"><b>Tres Esquinas</b><span>Administrada por Monacua · siembra de Tueste Tree</span></div>
+      <div class="n" id="n-le" style="--c:var(--tueste)"><b>La Esperanza</b><span>Administrada por Monacua · origen del café 1840</span></div>
     </div>
-  </section>
+  </div>
+  <div class="cards3">
+    <div class="c3" data-r><h3>Del campo a la taza</h3><p>Monacua administra las fincas donde nace el café que Tueste vende: 1840 viene de La Esperanza y en Tres Esquinas se siembra Tueste Tree.</p></div>
+    <div class="c3" data-r style="--d:.1s"><h3>Hielo para la región</h3><p>Monacua produce y vende hielo para negocios y hogares, con remisiones y facturación electrónica a nombre de la empresa.</p></div>
+    <div class="c3" data-r style="--d:.2s"><h3>Gestión con tecnología</h3><p>Logik Pro lleva la administración con herramientas de inteligencia artificial en Tueste y Monacua, desarrolla sus marcas y conceptos visuales, y apoya a otras empresas con lo aprendido.</p></div>
+  </div>
+</div></section>
 
+<section id="tecnologia" data-ch="IA"><div class="grid-bg"></div><div class="w" style="position:relative">
+  <p class="chap" data-r><i></i>Capítulo inteligencia · Tecnología e IA</p>
+  <p class="term" id="term" aria-hidden="true"></p>
+  <h2 class="split">Lo que estamos haciendo, con su estado real</h2>
+  <p class="lead" data-r>Usamos inteligencia artificial y herramientas digitales en la operación diaria de nuestras empresas. Publicamos cada caso con su estado, lo que hacemos hoy y lo que todavía estamos midiendo.</p>
+  <div class="flt" id="flt" role="group" aria-label="Filtrar casos"><button class="on" data-f="all">Todos</button><button data-f="ok">En operación</button><button data-f="pi">Demostración</button><button data-f="pr">Proyecto</button></div>
+  <div class="cases" id="cases"></div>
+  <p class="notice">Usamos herramientas de distintos proveedores, entre ellos OpenAI y Anthropic. Mencionarlas no implica alianza, certificación ni respaldo de esas compañías.</p>
+</div></section>
+
+<section id="proyectos" data-ch="Futuro"><div class="w">
+  <p class="chap" data-r><i></i>Capítulo futuro · Proyectos</p>
+  <h2 class="split">Lo que opera y lo que estamos construyendo</h2>
+  <div class="lanes" id="lanes"></div>
+  <p class="notice">Las imágenes de proyectos son proyecciones. Los proyectos marcados como «Proyecto» están en etapa de planeación.</p>
+</div></section>
+
+<section id="contacto" data-ch="Contacto"><div class="orb"></div><div class="w" style="position:relative">
+  <p class="chap" data-r style="justify-content:center"><i></i>Contacto<i></i></p>
+  <h2 class="split">¿Quieres saber más de nuestro trabajo?</h2>
+  <p class="lead" data-r style="margin:0 auto">Escríbenos y con gusto te contamos.</p>
+  <a class="mail" href="mailto:gerencia@monacua.co">gerencia@monacua.co</a>
+  <div><button class="btn mg" id="cp">Copiar correo</button></div>
+  <p class="sm" style="margin-top:22px">Monacua Global Company S.A.S. · Quindío, Colombia</p>
+</div></section>
 </main>
 
-<footer class="container site-footer">
-  <div>
-    <a href="#inicio" class="site-footer__brand">
-      <strong>Hielos Claritas</strong>
-      <span>· Una marca de Monacua</span>
-    </a>
-    <p class="site-footer__tagline">Soluciones de hielo para hogares, eventos, comercios y empresas.</p>
-  </div>
-  <nav class="footer-nav" aria-label="Enlaces del pie de página">
-    <a href="#productos">Presentaciones</a>
-    <a href="#calculadora">Calculadora</a>
-    <a href="#empresas">Atención empresarial</a>
-    <a href="#preguntas">Preguntas frecuentes</a>
-  </nav>
-</footer>
+<footer><div class="w">
+  <div><b>Monacua Global Company S.A.S.</b><br>Quindío, Colombia</div>
+  <div>Tueste · Monacua · Claritas · Logik Pro</div>
+  <div><a href="mailto:gerencia@monacua.co">gerencia@monacua.co</a><br>Sitio informativo.</div>
+</div></footer>
 
-<script src="js/app.js"></script>
+<dialog id="dlg"><button class="x" id="dx" aria-label="Cerrar">×</button><div id="dc"></div></dialog>
+
+<script src="js/sitio.js"></script>
 </body>
 </html>
